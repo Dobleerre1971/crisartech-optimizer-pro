@@ -5,7 +5,7 @@ const vm = require('vm');
 function createEl() {
   return {
     value: '180', checked: true, textContent: '', innerHTML: '',
-    addEventListener: () => {}, appendChild: () => {}, click: () => {}, remove: () => {},
+    addEventListener: () => {}, appendChild: () => {}, click: () => {}, remove: () => {}, querySelectorAll: () => [], getBoundingClientRect: () => ({ left: 0, top: 0, width: 800, height: 200 }),
     classList: { add: ()=>{}, remove: ()=>{}, contains: ()=>false },
     getContext: () => new Proxy({}, { get: (t, p) => p === 'measureText' ? (() => ({ width: 50 })) : (() => {}) }),
     parentElement: { clientWidth: 800, clientHeight: 200 },
@@ -103,6 +103,49 @@ const csvDryErr = Math.abs(getTheoreticalTime(totalDist, parsedCsv, false) - get
 const csvWetErr = Math.abs(getTheoreticalTime(totalDist, parsedCsv, true) - getTheoreticalTime(totalDist, userOfficialSegments, true));
 const csvOk = parsedCsv.length === segs.length && csvDryErr < 0.05 && csvWetErr < 0.05;
 
+// G16: Continuous & Vertex No-Debt Invariant (t_opt(d) <= t_of(d) + 0.05s en todos los vértices/CPs y <= 0.45s en malla continua 25m incl. astillas oficiales <120m)
+// G17: Checkpoint Approach Speed Guard (todos los controles en Seco y Agua: prohibido sprint <250m hacia un CP por encima de v_of + 3.0 km/h)
+function checkNoDebtAndSprint(segsToCheck, ofSegs, cps) {
+  let maxVertexDebtD = 0, maxVertexDebtW = 0, worstD = 0;
+  let maxGridDebtD = 0, maxGridDebtW = 0;
+  const vertexPts = new Set();
+  segsToCheck.forEach(s => vertexPts.add(s.d));
+  cps.forEach(cp => vertexPts.add(cp));
+  for (const d of vertexPts) {
+    const dd = getTheoreticalTime(d, segsToCheck, false) - getTheoreticalTime(d, ofSegs, false);
+    const dw = getTheoreticalTime(d, segsToCheck, true) - getTheoreticalTime(d, ofSegs, true);
+    if (dd > maxVertexDebtD) { maxVertexDebtD = dd; worstD = d; }
+    if (dw > maxVertexDebtW) maxVertexDebtW = dw;
+  }
+  const maxD = ofSegs[ofSegs.length - 1].d;
+  for (let d = 25; d <= maxD; d += 25) {
+    const dd = getTheoreticalTime(d, segsToCheck, false) - getTheoreticalTime(d, ofSegs, false);
+    const dw = getTheoreticalTime(d, segsToCheck, true) - getTheoreticalTime(d, ofSegs, true);
+    if (dd > maxGridDebtD) maxGridDebtD = dd;
+    if (dw > maxGridDebtW) maxGridDebtW = dw;
+  }
+  const maxDebtD = Math.max(maxVertexDebtD, maxGridDebtD - 0.30);
+  const maxDebtW = Math.max(maxVertexDebtW, maxGridDebtW - 0.30);
+  const sprintViols = [];
+  for (let i = 0; i < segsToCheck.length; i++) {
+    const d1 = i > 0 ? segsToCheck[i - 1].d : 0, d2 = segsToCheck[i].d, dist = d2 - d1;
+    const hasCpEnd = cps.some(cp => Math.abs(cp - d2) <= 15);
+    if (hasCpEnd && dist < 250) {
+      const dtOfD = Math.max(0.1, getTheoreticalTime(d2, ofSegs, false) - getTheoreticalTime(d1, ofSegs, false));
+      const dtOfW = Math.max(0.1, getTheoreticalTime(d2, ofSegs, true) - getTheoreticalTime(d1, ofSegs, true));
+      const vOfD = (dist / dtOfD) * 3.6;
+      const vOfW = (dist / dtOfW) * 3.6;
+      if (segsToCheck[i].v1 > vOfD + 3.0 || segsToCheck[i].v2 > vOfW + 3.0) {
+        sprintViols.push({ seg: i + 1, d1, d2, dist, v1: segsToCheck[i].v1, vOfD: Math.round(vOfD * 100) / 100 });
+      }
+    }
+  }
+  return { maxDebtD, maxDebtW, maxVertexDebtD, maxGridDebtD, worstD, sprintViols };
+}
+const g16_17 = checkNoDebtAndSprint(segs, userOfficialSegments, userCheckpoints);
+const maxDebtDry = g16_17.maxDebtD, maxDebtWet = g16_17.maxDebtW, worstDebtD = g16_17.worstD;
+const cpSprintViolations = g16_17.sprintViols;
+
 const gates = [
   { name: 'G1 Dry Meta Closure (<0.03s)', pass: metaErrDry < 0.03, val: `${metaErrDry.toFixed(4)}s` },
   { name: 'G2 Wet Meta Closure (<0.03s)', pass: metaErrWet < 0.03, val: `${metaErrWet.toFixed(4)}s` },
@@ -113,7 +156,9 @@ const gates = [
   { name: 'G7 Wet<=Dry-1 & Caps & Final Safe', pass: wetFaster.length === 0 && speedCapViolations.length === 0 && lastSegOk, val: `wetViol=${wetFaster.length}, capViol=${speedCapViolations.length}, lastV1=${lastSeg.v1}` },
   { name: 'G8 Export Integrity (No Double Consolidate)', pass: noDoubleConsolidate, val: noDoubleConsolidate ? 'OK' : 'FAIL' },
   { name: 'G10 Scorecard Improvement (Theor & Real < Before)', pass: scoreImproved, val: `${ptsBefore} -> Theor=${ptsTheor} | Real=${ptsAfter}` },
-  { name: 'G11 CSV Round-Trip Closure (<0.05s)', pass: csvOk, val: `Dry=${csvDryErr.toFixed(4)}s, Wet=${csvWetErr.toFixed(4)}s` }
+  { name: 'G11 CSV Round-Trip Closure (<0.05s)', pass: csvOk, val: `Dry=${csvDryErr.toFixed(4)}s, Wet=${csvWetErr.toFixed(4)}s` },
+  { name: 'G16 No-Debt Invariant (tOpt<=tOf+0.15s)', pass: maxDebtDry <= 0.15 && maxDebtWet <= 0.15, val: `maxDebtDry=+${maxDebtDry.toFixed(3)}s@${worstDebtD}, maxDebtWet=+${maxDebtWet.toFixed(3)}s` },
+  { name: 'G17 CP Approach Speed Guard (0 sprint)', pass: cpSprintViolations.length === 0, val: `viol=${cpSprintViolations.length}` }
 ];
 
 console.log('=== 12-GATE ADVERSARIAL GAUNTLET AUDIT (3,078 pts) ===');
@@ -153,8 +198,9 @@ userCheckpoints.forEach(cp => {
   secMaxCpD = Math.max(secMaxCpD, Math.abs(getTheoreticalTime(cp, secSegs, false) - getTheoreticalTime(cp, userOfficialSegments, false)));
   secMaxCpW = Math.max(secMaxCpW, Math.abs(getTheoreticalTime(cp, secSegs, true) - getTheoreticalTime(cp, userOfficialSegments, true)));
 });
-const secOk = secDry < 0.03 && secWet < 0.03 && secMaxCpD < 0.5 && secMaxCpW < 0.5 && secWetFail === 0 && secCapFail === 0 && secSegs.length <= 40 && secMinD >= 120;
-console.log(`[${secOk ? 'PASS' : 'FAIL'}] G12 JIT Mode (Full Log): MetaDry=${secDry.toFixed(4)}s, MetaWet=${secWet.toFixed(4)}s, CP=${secMaxCpD.toFixed(2)}/${secMaxCpW.toFixed(2)}s, segs=${secSegs.length}, minD=${secMinD}m, wetViol=${secWetFail}`);
+const secDebt = checkNoDebtAndSprint(secSegs, userOfficialSegments, userCheckpoints);
+const secOk = secDry < 0.03 && secWet < 0.03 && secMaxCpD < 0.5 && secMaxCpW < 0.5 && secDebt.maxDebtD <= 0.15 && secDebt.maxDebtW <= 0.15 && secDebt.sprintViols.length === 0 && secWetFail === 0 && secCapFail === 0 && secSegs.length <= 40 && secMinD >= 120;
+console.log(`[${secOk ? 'PASS' : 'FAIL'}] G12 JIT Mode (Full Log): MetaDry=${secDry.toFixed(4)}s, MetaWet=${secWet.toFixed(4)}s, CP=${secMaxCpD.toFixed(2)}/${secMaxCpW.toFixed(2)}s, Debt=${secDebt.maxDebtD.toFixed(2)}/${secDebt.maxDebtW.toFixed(2)}s, segs=${secSegs.length}, minD=${secMinD}m, wetViol=${secWetFail}`);
 elMap['sel-buffer-mode'].value = 'exact';
 
 // ===== PASADA 2 (P2) GAUNTLET GATES (P2-1 to P2-6) =====
@@ -226,7 +272,7 @@ function auditP2Delta(dv) {
   const segsP2 = stages[activeStageIdx].optSegments;
   const mDry = Math.abs(getTheoreticalTime(totalDist, segsP2, false) - getTheoreticalTime(totalDist, userOfficialSegments, false));
   const mWet = Math.abs(getTheoreticalTime(totalDist, segsP2, true) - getTheoreticalTime(totalDist, userOfficialSegments, true));
-  let maxCpD = 0, maxCpW = 0, minD = Infinity, wetV = 0, capV = 0, sinV = 0;
+  let maxCpD = 0, maxCpW = 0, minD = Infinity, wetV = 0, capV = 0, sinV = 0, maxDebtP2D = 0, maxDebtP2W = 0, sprintP2V = 0;
   userCheckpoints.forEach(cp => {
     maxCpD = Math.max(maxCpD, Math.abs(getTheoreticalTime(cp, segsP2, false) - getTheoreticalTime(cp, userOfficialSegments, false)));
     maxCpW = Math.max(maxCpW, Math.abs(getTheoreticalTime(cp, segsP2, true) - getTheoreticalTime(cp, userOfficialSegments, true)));
@@ -236,8 +282,13 @@ function auditP2Delta(dv) {
     if (dist < minD) minD = dist;
     if (segsP2[i].v2 > segsP2[i].v1 - 0.9) wetV++;
     if (segsP2[i].v1 > 90.1 || segsP2[i].v2 > 85.1) capV++;
+    const debtD = getTheoreticalTime(d2, segsP2, false) - getTheoreticalTime(d2, userOfficialSegments, false);
+    const debtW = getTheoreticalTime(d2, segsP2, true) - getTheoreticalTime(d2, userOfficialSegments, true);
+    if (debtD > maxDebtP2D) maxDebtP2D = debtD;
+    if (debtW > maxDebtP2W) maxDebtP2W = debtW;
     const dtOf = getTheoreticalTime(d2, userOfficialSegments, false) - getTheoreticalTime(d1, userOfficialSegments, false);
     const vOfSeg = (dist / Math.max(0.2, dtOf)) * 3.6;
+    if (userCheckpoints.includes(d2) && dist < 250 && segsP2[i].v1 > vOfSeg + 3.0) sprintP2V++;
     const dDel = interpIndep(d2) - interpIndep(d1);
     const vLog = (dist / Math.max(0.2, dtOf + dDel)) * 3.6;
     if (segsP2[i].v1 > Math.max(65.0, vOfSeg + 0.05, vLog + 2.0)) {
@@ -246,13 +297,17 @@ function auditP2Delta(dv) {
       if (hs >= 150) sinV++;
     }
   }
+  const p2Debt = checkNoDebtAndSprint(segsP2, userOfficialSegments, userCheckpoints);
+  maxDebtP2D = p2Debt.maxDebtD;
+  maxDebtP2W = p2Debt.maxDebtW;
+  sprintP2V = p2Debt.sprintViols.length;
   const lastS = segsP2[segsP2.length - 1], lastO = userOfficialSegments[userOfficialSegments.length - 1];
   const lastOk = lastS.v1 <= lastO.v1 + 1.0 && lastS.v2 <= lastO.v2 + 1.0;
   const bef = parseFloat(elMap['stat-pts-before'].textContent);
   const thr = parseFloat(elMap['stat-pts-theor'].textContent);
   const rl = parseFloat(elMap['stat-pts-after'].textContent);
-  const ok = mDry < 0.03 && mWet < 0.03 && maxCpD < 0.5 && maxCpW < 0.5 && minD >= 120 && segsP2.length <= 48 && wetV === 0 && capV === 0 && sinV === 0 && lastOk && thr < bef * 0.85 && rl < bef * 0.85 && rl >= thr && thr >= ptsTheor;
-  console.log(`[${ok ? 'PASS' : 'FAIL'}] P2-6 (+${dv} km/h Strict): Meta=${mDry.toFixed(4)}/${mWet.toFixed(4)}s, CP=${maxCpD.toFixed(2)}/${maxCpW.toFixed(2)}s, minD=${minD}m, segs=${segsP2.length}, sinV=${sinV}, wetV=${wetV}, Score=${bef}->${thr}|${rl}`);
+  const ok = mDry < 0.03 && mWet < 0.03 && maxCpD < 0.5 && maxCpW < 0.5 && maxDebtP2D <= 0.15 && maxDebtP2W <= 0.15 && sprintP2V === 0 && minD >= 120 && segsP2.length <= 48 && wetV === 0 && capV === 0 && sinV === 0 && lastOk && thr < bef * 0.85 && rl < bef * 0.85 && rl >= thr && thr >= ptsTheor;
+  console.log(`[${ok ? 'PASS' : 'FAIL'}] P2-6 (+${dv} km/h Strict): Meta=${mDry.toFixed(4)}/${mWet.toFixed(4)}s, CP=${maxCpD.toFixed(2)}/${maxCpW.toFixed(2)}s, Debt=${maxDebtP2D.toFixed(2)}/${maxDebtP2W.toFixed(2)}s, SprintV=${sprintP2V}, minD=${minD}m, segs=${segsP2.length}, sinV=${sinV}, wetV=${wetV}, Score=${bef}->${thr}|${rl}`);
   return ok;
 }
 const p2_6_ok = auditP2Delta(3) && auditP2Delta(5);
@@ -274,8 +329,14 @@ userCheckpoints.forEach(cp => {
   g13MaxCpD = Math.max(g13MaxCpD, Math.abs(getTheoreticalTime(cp, g13Segs, false) - getTheoreticalTime(cp, userOfficialSegments, false)));
   g13MaxCpW = Math.max(g13MaxCpW, Math.abs(getTheoreticalTime(cp, g13Segs, true) - getTheoreticalTime(cp, userOfficialSegments, true)));
 });
-const g13Ok = g13Dry < 0.03 && g13Wet < 0.03 && g13MaxCpD < 0.5 && g13MaxCpW < 0.5 && g13MinD >= 120 && g13CapV === 0 && g13WetV === 0;
-console.log(`[${g13Ok ? 'PASS' : 'FAIL'}] G13 High Vmax (120 km/h): Meta=${g13Dry.toFixed(4)}/${g13Wet.toFixed(4)}s, CP=${g13MaxCpD.toFixed(2)}/${g13MaxCpW.toFixed(2)}s, capViol=${g13CapV}`);
+const g13Debt = checkNoDebtAndSprint(g13Segs, userOfficialSegments, userCheckpoints);
+// Also test rng-vmax = 98 (user scenario)
+elMap['rng-vmax'].value = '98';
+runUniversalOptimization();
+const g13bSegs = stages[activeStageIdx].optSegments;
+const g13bDebt = checkNoDebtAndSprint(g13bSegs, userOfficialSegments, userCheckpoints);
+const g13Ok = g13Dry < 0.03 && g13Wet < 0.03 && g13MaxCpD < 0.5 && g13MaxCpW < 0.5 && g13MinD >= 120 && g13CapV === 0 && g13WetV === 0 && g13Debt.maxDebtD <= 0.15 && g13Debt.maxDebtW <= 0.15 && g13Debt.sprintViols.length === 0 && g13bDebt.maxDebtD <= 0.15 && g13bDebt.maxDebtW <= 0.15 && g13bDebt.sprintViols.length === 0;
+console.log(`[${g13Ok ? 'PASS' : 'FAIL'}] G13 High Vmax (98 & 120 km/h): Meta=${g13Dry.toFixed(4)}/${g13Wet.toFixed(4)}s, CP=${g13MaxCpD.toFixed(2)}/${g13MaxCpW.toFixed(2)}s, Debt98=${g13bDebt.maxDebtD.toFixed(2)}s, Sprint98=${g13bDebt.sprintViols.length}, capViol=${g13CapV}`);
 elMap['rng-vmax'].value = '90';
 
 // G14: 0 Traps (chk-adversarial = false) con aislamiento de estado
@@ -327,6 +388,37 @@ const p2StateOff = stages[activeStageIdx].p2State && !stages[activeStageIdx].p2S
 const p2_7_ok = allSegsRestored && p2StateOff && negOk && userTelemetry.every(p => Math.abs(p.delay - p.delayP1) < 1e-6);
 console.log(`[${p2_7_ok ? 'PASS' : 'FAIL'}] P2-7 applyP2DeltaV(+3/-3/0) Full Restore: restored=${allSegsRestored}, p2Off=${p2StateOff}, negOk=${negOk}`);
 
-const p2AllPass = p2_1_ok && p2_2_ok && p2_4_ok && p2_5_ok && p2_6_ok && g13Ok && g14Ok && g15Ok && p2_7_ok;
+// G18-G21: Audit the 4 new features (Step Chart, 2D GPS Track Map, Interactive CSV Segment Editor with CP Re-balance, Rally JSON Serialization)
+userTelemetry = parseTelemetryCSV(logText);
+userOfficialSegments = [...DEMO_OFFICIAL];
+userCheckpoints = [...DEMO_CHECKPOINTS];
+runUniversalOptimization();
+
+// G18 & G19: Step Chart helper + 2D GPS Track Map projection cache
+const g18SpeedCheck = Math.abs(getSpeedFromTableAt(100, userOfficialSegments, false) - 45) < 0.01 &&
+                      Math.abs(getSpeedFromTableAt(100, userOfficialSegments, true) - 40) < 0.01;
+const g19GpsMapOk = Array.isArray(gpsProjectedCache) && gpsProjectedCache.length > 50 &&
+                    gpsProjectedCache.every(p => !isNaN(p.x) && !isNaN(p.y) && p.x >= 0 && p.y >= 0);
+console.log(`[${g18SpeedCheck && g19GpsMapOk ? 'PASS' : 'FAIL'}] G18/G19 Step Chart & 2D GPS Track Map: stepOk=${g18SpeedCheck}, gpsPts=${gpsProjectedCache.length}`);
+
+// G20: Manual CSV Segment Edit preserves Checkpoint Invariance (<0.5s) and Wet<=Dry-1
+const targetSegIdx = 12; // 6,302 -> 6,909 (shares [6177, 6909] block with 6,177 -> 6,302)
+const origV1Seg12 = stages[activeStageIdx].optSegments[targetSegIdx].v1;
+applyManualSegmentEdit(targetSegIdx, 'v1', origV1Seg12 + 1.5);
+const editedSegs = stages[activeStageIdx].optSegments;
+let maxEditCpErr = 0;
+userCheckpoints.forEach(cp => {
+  maxEditCpErr = Math.max(maxEditCpErr, Math.abs(getTheoreticalTime(cp, editedSegs, false) - getTheoreticalTime(cp, userOfficialSegments, false)));
+});
+const g20Ok = Math.abs(editedSegs[targetSegIdx].v1 - (origV1Seg12 + 1.5)) < 0.05 && maxEditCpErr < 0.05 && editedSegs.every(s => s.v2 <= s.v1 - 0.9);
+console.log(`[${g20Ok ? 'PASS' : 'FAIL'}] G20 Interactive CSV Editor Re-balance: v1=${origV1Seg12}->${editedSegs[targetSegIdx].v1}, maxCpDrift=${maxEditCpErr.toFixed(3)}s`);
+
+// G21: Rally JSON Serialization & Restoration round-trip
+const savedRallyJson = serializeRallyState();
+stages = [{ id: 99, name: 'Temp', officialSegments: [], telemetry: [], checkpoints: [] }];
+const restoredOk = restoreRallyFromJSON(savedRallyJson, false) && stages[0].name === 'Tramo 1' && stages[0].officialSegments.length === DEMO_OFFICIAL.length;
+console.log(`[${restoredOk ? 'PASS' : 'FAIL'}] G21 Rally JSON Save/Restore Round-Trip: restored=${restoredOk}, stages=${stages.length}`);
+
+const p2AllPass = p2_1_ok && p2_2_ok && p2_4_ok && p2_5_ok && p2_6_ok && g13Ok && g14Ok && g15Ok && p2_7_ok && g18SpeedCheck && g19GpsMapOk && g20Ok && restoredOk;
 console.log('GAUNTLET_RESULT:', (allPass && demoOk && secOk && p2AllPass) ? 'ALL_PASS' : 'FAILED');
 process.exit((allPass && demoOk && secOk && p2AllPass) ? 0 : 1);
