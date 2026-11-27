@@ -84,9 +84,13 @@
           <span class="hidden md:inline">Restablecer</span> Demo
         </button>
 
-                <button id="btn-roadbook" type="button" class="px-2.5 sm:px-3 py-1.5 text-xs font-bold rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white shadow-lg shadow-indigo-950/40 transition flex items-center gap-1.5 active:scale-95" title="Abrir Roadbook Táctico con Cadencia 3-2-1 para el Copiloto">
+        <button id="btn-roadbook" type="button" class="px-2.5 sm:px-3 py-1.5 text-xs font-bold rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white shadow-lg shadow-indigo-950/40 transition flex items-center gap-1.5 active:scale-95" title="Abrir Roadbook Táctico con Cadencia 3-2-1 para el Copiloto">
           <span>📋</span>
           <span>Roadbook Copiloto</span>
+        </button>
+        <button id="btn-export-pdf-pocket" type="button" class="px-2.5 sm:px-3 py-1.5 text-xs font-bold rounded-lg bg-amber-600 hover:bg-amber-500 text-white shadow-lg shadow-amber-950/40 transition flex items-center gap-1.5 active:scale-95" title="Generar PDF / Chuleta de Bolsillo de 1 Página para el Salpicadero (PK | Seco | Agua | Nota)">
+          <span>📄</span>
+          <span>PDF Salpicadero (1 Pág)</span>
         </button>
         <button id="btn-export-csv" class="px-2.5 sm:px-3.5 py-1.5 text-xs font-bold rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white shadow-lg shadow-emerald-950/40 transition flex items-center gap-1.5 active:scale-95">
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
@@ -180,11 +184,11 @@
               Dinámica Físico-Telemétrica:
             </span>
             <div class="flex items-center gap-2 text-[11px]">
-              <span id="lbl-dyn-ax" class="text-emerald-400 font-bold" title="Aceleración longitudinal sostenida auto-extraída">ax: 0.22 g</span>
+              <span id="lbl-dyn-ax" class="text-emerald-400 font-bold" title="Aceleración longitudinal sostenida auto-extraída (libre de saltos G;)">ax: 0.22 g</span>
               <span class="text-slate-600">|</span>
-              <span id="lbl-dyn-mu" class="text-cyan-400 font-bold" title="Grip lateral empírico en curvas lentas">μ: 0.46 g</span>
+              <span id="lbl-dyn-mu" class="text-cyan-400 font-bold" title="Grip lateral empírico en curvas lentas (Círculo de Kamm)">μ: 0.46 g</span>
               <span class="text-slate-600">|</span>
-              <span id="lbl-dyn-gps" class="text-amber-400 font-bold" title="Calidad e integridad satelital GPS">GPS: 100%</span>
+              <span id="lbl-dyn-gps" class="text-amber-400 font-bold" title="Calidad satelital GPS y saltos G; de recalibración filtrados">GPS: 100%</span>
             </div>
           </div>
 
@@ -193,16 +197,19 @@
             <div class="flex items-center justify-between">
               <span class="text-slate-200 font-bold flex items-center gap-1.5">
                 <span class="w-2 h-2 rounded-full bg-indigo-400"></span>
-                Proyección 2ª Pasada (+ΔV)
+                Proyección 2ª Pasada (±ΔV)
               </span>
               <span id="lbl-p2-status" class="text-[10px] px-2 py-0.5 rounded bg-carbon-900 text-slate-400 font-mono border border-carbon-800">Pasada 1 (Base)</span>
             </div>
-            <div class="flex items-center gap-1.5">
-              <button type="button" data-p2dv="0" class="p2-dv-btn flex-1 py-1 rounded bg-indigo-600 text-white font-bold text-[11px] transition">+0</button>
+            <div class="flex items-center gap-1">
+              <button type="button" data-p2dv="-5" class="p2-dv-btn flex-1 py-1 rounded bg-carbon-850 hover:bg-carbon-800 text-slate-300 font-bold text-[11px] border border-carbon-800 transition">-5</button>
+              <button type="button" data-p2dv="-3" class="p2-dv-btn flex-1 py-1 rounded bg-carbon-850 hover:bg-carbon-800 text-slate-300 font-bold text-[11px] border border-carbon-800 transition">-3</button>
+              <button type="button" data-p2dv="-2" class="p2-dv-btn flex-1 py-1 rounded bg-carbon-850 hover:bg-carbon-800 text-slate-300 font-bold text-[11px] border border-carbon-800 transition">-2</button>
+              <button type="button" data-p2dv="0" class="p2-dv-btn flex-1 py-1 rounded bg-indigo-600 text-white font-bold text-[11px] transition">0</button>
               <button type="button" data-p2dv="2" class="p2-dv-btn flex-1 py-1 rounded bg-carbon-850 hover:bg-carbon-800 text-slate-300 font-bold text-[11px] border border-carbon-800 transition">+2</button>
               <button type="button" data-p2dv="3" class="p2-dv-btn flex-1 py-1 rounded bg-carbon-850 hover:bg-carbon-800 text-slate-300 font-bold text-[11px] border border-carbon-800 transition">+3</button>
               <button type="button" data-p2dv="5" class="p2-dv-btn flex-1 py-1 rounded bg-carbon-850 hover:bg-carbon-800 text-slate-300 font-bold text-[11px] border border-carbon-800 transition">+5</button>
-              <input id="num-p2-dv" type="number" step="0.5" min="-10" max="25" value="0" class="w-14 bg-carbon-900 border border-carbon-800 rounded px-1.5 py-1 text-center font-mono text-[11px] text-indigo-300" title="Ajuste manual ΔV en km/h">
+              <input id="num-p2-dv" type="number" step="0.5" min="-15" max="25" value="0" class="w-12 bg-carbon-900 border border-carbon-800 rounded px-1 py-1 text-center font-mono text-[11px] text-indigo-300" title="Ajuste manual ΔV en km/h">
             </div>
             <div id="box-p2-warnings" class="hidden text-[10px] text-amber-300 bg-amber-950/40 border border-amber-600/30 rounded p-1.5 font-mono leading-snug"></div>
           </div>
@@ -543,19 +550,33 @@
 
       <!-- Section: Dynamic Checkpoints Table -->
       <section id="pane-table" class="bg-carbon-900 border border-carbon-800 rounded-2xl p-4 sm:p-5 shadow-xl tab-panel lg:block">
-        <div class="flex items-center justify-between mb-3 pb-2 border-b border-carbon-800">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5 pb-2 border-b border-carbon-800">
           <div class="flex items-center gap-2">
             <span class="w-6 h-6 rounded-lg bg-cyan-500/20 text-cyan-400 font-black text-xs flex items-center justify-center border border-cyan-500/30">📋</span>
-            <h2 class="text-sm font-bold text-white uppercase tracking-wider">Auditoría de Controles</h2>
+            <div>
+              <h2 class="text-sm font-bold text-white uppercase tracking-wider">Auditoría de Controles & Compromiso Táctico</h2>
+              <p class="text-[10px] text-slate-400 font-mono">Marca 2 o 3 controles consecutivos en zonas viradas imposibles para repartir y minimizar la penalización</p>
+            </div>
           </div>
-          <span class="text-[10px] text-slate-400 hidden sm:inline">Toca un control para saltar al vídeo</span>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span id="badge-compromise-status" class="text-[10px] font-mono font-bold text-slate-400 bg-carbon-950 px-2 py-1 rounded border border-carbon-800">
+              0 PCs en compromiso
+            </span>
+            <button id="btn-auto-compromise" type="button" class="px-2.5 py-1 text-[10px] font-bold rounded-lg bg-purple-600/30 hover:bg-purple-600/50 text-purple-200 border border-purple-500/40 transition flex items-center gap-1 active:scale-95" title="Seleccionar automáticamente los controles críticos con déficit físico y su control previo de entrada">
+              <span>🎯</span> Auto-Compromiso Críticos
+            </button>
+            <button id="btn-clear-compromise" type="button" class="px-2 py-1 text-[10px] font-bold rounded-lg bg-carbon-800 hover:bg-carbon-700 text-slate-300 border border-carbon-700 transition active:scale-95" title="Desactivar compromiso y volver a 0,00 s estricto en todos los controles">
+              ✖ Limpiar
+            </button>
+          </div>
         </div>
 
         <div class="overflow-x-auto max-h-80 overflow-y-auto rounded-xl border border-carbon-800">
-          <table class="w-full text-left text-xs font-mono min-w-[560px]">
+          <table class="w-full text-left text-xs font-mono min-w-[600px]">
             <thead class="bg-carbon-950 text-slate-400 sticky top-0 border-b border-carbon-800 text-[11px]">
               <tr>
-                <th class="py-2.5 px-3">#</th>
+                <th class="py-2.5 px-2 text-center text-purple-300" title="Incluir control en grupo de Compromiso Táctico">🎯</th>
+                <th class="py-2.5 px-2">#</th>
                 <th class="py-2.5 px-3">PK (m)</th>
                 <th class="py-2.5 px-3">T. Oficial</th>
                 <th class="py-2.5 px-3">Desfase Of.</th>
@@ -568,7 +589,7 @@
             </thead>
             <tbody id="table-body" class="divide-y divide-carbon-800/60 text-slate-300">
               <tr>
-                <td colspan="9" class="py-8 text-center text-slate-500">Carga tus archivos o pulsa "Demo" para ver la auditoría.</td>
+                <td colspan="10" class="py-8 text-center text-slate-500">Carga tus archivos o pulsa "Demo" para ver la auditoría.</td>
               </tr>
             </tbody>
           </table>
@@ -586,6 +607,9 @@
             </div>
             <div class="flex items-center gap-2">
               <span id="badge-opt-count" class="text-[10px] font-mono font-bold text-emerald-400 bg-carbon-950 px-2 py-0.5 rounded border border-emerald-500/30">0 cambios</span>
+              <button id="btn-export-pdf-table" type="button" class="px-2.5 py-1 text-[10px] font-bold rounded-lg bg-amber-600/30 hover:bg-amber-600/50 text-amber-200 border border-amber-500/40 transition flex items-center gap-1" title="Exportar Chuleta PDF de 1 Página para Salpicadero">
+                📄 PDF 1 Pág
+              </button>
               <button id="btn-reset-manual-edits" type="button" class="px-2.5 py-1 text-[10px] font-bold rounded-lg bg-carbon-800 hover:bg-carbon-700 text-slate-300 border border-carbon-700 transition" title="Recalcular tabla óptima automática">
                 🔄 Recalcular Auto
               </button>
@@ -652,6 +676,10 @@
           </div>
         </div>
         <div class="flex items-center gap-2 print:hidden">
+          <button id="btn-export-pdf-modal" type="button" class="px-3 py-1.5 text-xs font-bold rounded-lg bg-amber-600 hover:bg-amber-500 text-white transition flex items-center gap-1.5 shadow-sm active:scale-95" title="Descargar/Imprimir Chuleta Compacta de 1 Página para Salpicadero">
+            <span>📄</span>
+            <span>Chuleta PDF (1 Pág)</span>
+          </button>
           <button id="btn-print-roadbook" type="button" class="px-3 py-1.5 text-xs font-bold rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white transition flex items-center gap-1.5 shadow-sm active:scale-95">
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
             <span>Imprimir / PDF</span>
@@ -921,6 +949,9 @@
         buffer: 2.5,
         set2: -5.0,
         vMax: 90,
+        bufferMode: "exact",
+        compromiseCps: [],
+        hasManualEdits: false,
         optSegments: [],
         results: [],
         badgeZr: "16 tramos",
@@ -938,6 +969,7 @@
       s.buffer = parseFloat(document.getElementById('rng-buffer').value) || 1.7;
       s.set2 = parseFloat(document.getElementById('rng-set2').value) || -5.0;
       s.vMax = parseInt(document.getElementById('rng-vmax').value) || 90;
+      s.bufferMode = document.getElementById('sel-buffer-mode') ? document.getElementById('sel-buffer-mode').value : 'exact';
       s.adversarial = document.getElementById('chk-adversarial') ? document.getElementById('chk-adversarial').checked : true;
       s.videoOffset = parseFloat(document.getElementById('num-video-offset').value) || 0;
       s.videoUrl = document.getElementById('txt-video-url').value;
@@ -946,6 +978,27 @@
       s.badgeLog = document.getElementById('badge-log').textContent;
       s.badgePks = document.getElementById('badge-pks').textContent;
       s.p2Dv = parseFloat(document.getElementById('num-p2-dv') ? document.getElementById('num-p2-dv').value : 0) || 0;
+      if (Array.isArray(userOfficialSegments) && userOfficialSegments.length > 0) {
+        s.officialSegments = [...userOfficialSegments];
+      }
+      if (Array.isArray(userTelemetry)) {
+        const p1C = userTelemetry.p1Changes || (s.telemetry && s.telemetry.p1Changes) || [];
+        const gEv = userTelemetry.gEvents || (s.telemetry && s.telemetry.gEvents) || [];
+        const tJmp = typeof userTelemetry.totalGpsJumpM === 'number' ? userTelemetry.totalGpsJumpM : ((s.telemetry && s.telemetry.totalGpsJumpM) || 0);
+        s.telemetry = [...userTelemetry];
+        s.telemetry.p1Changes = p1C;
+        s.telemetry.gEvents = gEv;
+        s.telemetry.totalGpsJumpM = tJmp;
+      }
+      if (Array.isArray(userCheckpoints)) {
+        s.checkpoints = [...userCheckpoints];
+      }
+      if (Array.isArray(userOptSegments) && userOptSegments.length > 0) {
+        s.optSegments = [...userOptSegments];
+      }
+      if (Array.isArray(userResults) && userResults.length > 0) {
+        s.results = [...userResults];
+      }
     }
 
     // Load active stage object into UI
@@ -958,6 +1011,9 @@
       document.getElementById('lbl-set2').textContent = `${stage.set2.toFixed(1)} km/h`;
       document.getElementById('rng-vmax').value = stage.vMax || 85;
       document.getElementById('lbl-vmax').textContent = `${stage.vMax || 85} km/h`;
+      if (document.getElementById('sel-buffer-mode')) {
+        document.getElementById('sel-buffer-mode').value = stage.bufferMode || 'exact';
+      }
       if (typeof resetP2UiSelector === 'function') {
         const dvVal = stage.p2Dv || 0;
         const numInp = document.getElementById('num-p2-dv');
@@ -1016,13 +1072,44 @@
       userResults = stage.results || [];
 
       if (userOfficialSegments.length > 0) {
-        runUniversalOptimization();
+        if (stage.hasManualEdits && Array.isArray(stage.optSegments) && stage.optSegments.length > 0) {
+          userOptSegments = stage.optSegments.map(s => ({ ...s }));
+          const totalDist = userOfficialSegments[userOfficialSegments.length - 1].d;
+          const vMaxStraight = parseInt(document.getElementById('rng-vmax')?.value) || 90;
+          const dyn = stage.dynamics || detectVehicleDynamics(userTelemetry);
+          stage.dynamics = dyn;
+          updateDynamicsBadge(dyn);
+          const p1Fallback = (stage.baseOfficialSegments && stage.baseOfficialSegments.length > 0)
+            ? stage.baseOfficialSegments
+            : userOfficialSegments;
+          const p1Official = getP1OfficialSegments(userTelemetry, p1Fallback, totalDist);
+          stage.p2State = reprojectTelemetryForP2(userTelemetry, p1Official, userOfficialSegments, vMaxStraight, dyn, 0.03);
+          stage.telemetryZones = analyzeContinuousGradients(userTelemetry, userCheckpoints, userOfficialSegments, totalDist);
+          recalculateAuditAndRenderUI(totalDist, stage.traps || [], false);
+        } else {
+          runUniversalOptimization();
+        }
       } else {
-        renderUniversalTable([], 0, 0);
-        const canvas = document.getElementById('canvas-chart');
-        const ctx = canvas.getContext('2d');
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        updateDynamicsBadge(detectVehicleDynamics([]));
+        const lblP2 = document.getElementById('lbl-p2-status');
+        if (lblP2) {
+          lblP2.textContent = "Pasada 1 (Base)";
+          lblP2.className = "text-[10px] px-2 py-0.5 rounded bg-carbon-900 text-slate-400 font-mono border border-carbon-800";
+        }
+        const boxP2W = document.getElementById('box-p2-warnings');
+        if (boxP2W) boxP2W.classList.add('hidden');
+        renderUniversalTable([], 0, 0, 0);
+        ['canvas-chart', 'canvas-radar', 'canvas-gps-map'].forEach(cid => {
+          const c = document.getElementById(cid);
+          if (c) {
+            const ctx = c.getContext('2d');
+            ctx.clearRect(0, 0, c.width, c.height);
+          }
+        });
+        gpsProjectedCache = [];
+        renderOptSegmentsEditor(0);
         document.getElementById('chart-max-dist').textContent = '0.000 km';
+        document.getElementById('lbl-meta-diff').textContent = 'Meta: 0.000 s (Exacta)';
       }
     }
 
@@ -1109,6 +1196,9 @@
         buffer: 2.5,
         set2: -5.0,
         vMax: 90,
+        bufferMode: "exact",
+        compromiseCps: [],
+        hasManualEdits: false,
         optSegments: [],
         results: [],
         badgeZr: "Sin cargar",
@@ -1257,17 +1347,20 @@
       return segments;
     }
 
-    // Parse Crisartech Telemetry Log (with GPS lat/lon, UTC seconds, and V; P1 official speed rows)
+    // Parse Crisartech Telemetry Log (with GPS lat/lon, UTC seconds, V; P1 official speed rows, and G; odometer jump despiking)
     function parseTelemetryCSV(text) {
       const lines = text.replace(/\r\n/g, '\n').replace(/\r/g, '\n').split('\n');
       const pts = [];
       const p1Changes = [];
+      const gEvents = [];
       const parseUtcSec = (u) => {
         if (!u) return null;
         const p = u.split(':');
         return p.length === 3 ? parseFloat(p[0]) * 3600 + parseFloat(p[1]) * 60 + parseFloat(p[2]) : null;
       };
       let utc0 = null;
+      let cumGpsJumpM = 0;
+      let lastRawDist = 0;
       for (let line of lines) {
         line = line.trim();
         if (!line) continue;
@@ -1278,17 +1371,30 @@
           if (!isNaN(v1) && !isNaN(dStart)) {
             p1Changes.push({ dStart, v1 });
           }
+        } else if (parts[0] === 'G' && parts.length >= 3) {
+          const gIdx = parseInt(parts[1], 10) || (gEvents.length + 1);
+          const deltaM = parseFloat(parts[2]);
+          const gpsQual = parts.length > 3 ? (parseFloat(parts[3]) || 0) : 0;
+          if (!isNaN(deltaM) && Math.abs(deltaM) > 0.01) {
+            cumGpsJumpM += deltaM;
+            gEvents.push({ idx: gIdx, dist: lastRawDist, deltaM, cumJumpM: cumGpsJumpM, gpsQual });
+          }
         } else if (parts[0] === 'p' && parts.length >= 4) {
-          const dist = parseFloat(parts[2]);
+          const rawDist = parseFloat(parts[2]);
           const delaySec = parseFloat(parts[3]) / 100.0;
           let lat = parts.length > 4 ? parseFloat(parts[4]) : NaN;
           let lon = parts.length > 5 ? parseFloat(parts[5]) : NaN;
           const utcSec = parseUtcSec(parts[1]);
           if (utcSec !== null && utc0 === null) utc0 = utcSec;
           const tReal = (utcSec !== null && utc0 !== null) ? (utcSec >= utc0 ? utcSec - utc0 : utcSec + 86400 - utc0) : null;
-          if (!isNaN(dist) && !isNaN(delaySec)) {
+          if (!isNaN(rawDist) && !isNaN(delaySec)) {
+            lastRawDist = rawDist;
+            const kinDist = rawDist - cumGpsJumpM;
             pts.push({
-              dist,
+              dist: rawDist,
+              rawDist,
+              kinDist,
+              cumGJumpM: cumGpsJumpM,
               delay: delaySec,
               delayP1: delaySec,
               utc: parts[1],
@@ -1299,9 +1405,33 @@
           }
         }
       }
-      pts.sort((a, b) => a.dist - b.dist);
+      // Preservar orden cronológico estricto tReal si el log incluye timestamps UTC; si no, ordenar por dist
+      const hasChrono = pts.length > 2 && pts.every(p => p.tReal !== null && !isNaN(p.tReal));
+      if (hasChrono) {
+        pts.sort((a, b) => a.tReal - b.tReal);
+        // Monotonizar dist y kinDist para evitar inversiones hacia atrás en saltos G; negativos (-11m, -16m)
+        let maxDistSoFar = pts.length > 0 ? pts[0].rawDist : 0;
+        let maxKinSoFar = pts.length > 0 ? pts[0].kinDist : 0;
+        for (let i = 0; i < pts.length; i++) {
+          if (pts[i].rawDist < maxDistSoFar) {
+            pts[i].dist = maxDistSoFar;
+          } else {
+            pts[i].dist = pts[i].rawDist;
+            maxDistSoFar = pts[i].rawDist;
+          }
+          if (pts[i].kinDist < maxKinSoFar) {
+            pts[i].kinDist = maxKinSoFar;
+          } else {
+            maxKinSoFar = pts[i].kinDist;
+          }
+        }
+      } else {
+        pts.sort((a, b) => a.dist - b.dist);
+      }
       p1Changes.sort((a, b) => a.dStart - b.dStart);
       pts.p1Changes = p1Changes;
+      pts.gEvents = gEvents;
+      pts.totalGpsJumpM = cumGpsJumpM;
       return pts;
     }
 
@@ -1315,24 +1445,67 @@
       return 'medias';
     }
 
-    function getInterpolatedDelay(dist, telemetryList) {
+    function getInterpolatedDelay(dist, telemetryList, useP1 = false) {
       if (!telemetryList || telemetryList.length === 0) return 0.0;
-      if (dist <= telemetryList[0].dist) return telemetryList[0].delay;
-      if (dist >= telemetryList[telemetryList.length - 1].dist) return telemetryList[telemetryList.length - 1].delay;
+      const getDel = (pt) => (useP1 && pt.delayP1 !== undefined) ? pt.delayP1 : pt.delay;
+      if (dist <= telemetryList[0].dist) return getDel(telemetryList[0]);
+      if (dist >= telemetryList[telemetryList.length - 1].dist) return getDel(telemetryList[telemetryList.length - 1]);
       
       let low = 0, high = telemetryList.length - 1;
       while (low <= high) {
         const mid = (low + high) >> 1;
-        if (telemetryList[mid].dist === dist) return telemetryList[mid].delay;
+        if (telemetryList[mid].dist === dist) return getDel(telemetryList[mid]);
         if (telemetryList[mid].dist < dist) low = mid + 1;
         else high = mid - 1;
       }
       const i0 = Math.max(0, high);
       const i1 = Math.min(telemetryList.length - 1, low);
       const d0 = telemetryList[i0].dist, d1 = telemetryList[i1].dist;
-      if (d1 === d0) return telemetryList[i0].delay;
+      if (d1 === d0) return getDel(telemetryList[i0]);
       const frac = (dist - d0) / (d1 - d0);
-      return telemetryList[i0].delay + frac * (telemetryList[i1].delay - telemetryList[i0].delay);
+      return getDel(telemetryList[i0]) + frac * (getDel(telemetryList[i1]) - getDel(telemetryList[i0]));
+    }
+
+    function getInterpolatedGpsJumpM(dist, telemetryList) {
+      if (!telemetryList || telemetryList.length === 0) return 0.0;
+      if (!telemetryList.gEvents || telemetryList.gEvents.length === 0) {
+        if (telemetryList[0].cumGJumpM === undefined) return 0.0;
+      }
+      if (dist <= telemetryList[0].dist) return telemetryList[0].cumGJumpM || 0.0;
+      if (dist >= telemetryList[telemetryList.length - 1].dist) return telemetryList[telemetryList.length - 1].cumGJumpM || 0.0;
+      let low = 0, high = telemetryList.length - 1;
+      while (low <= high) {
+        const mid = (low + high) >> 1;
+        if (telemetryList[mid].dist === dist) return telemetryList[mid].cumGJumpM || 0.0;
+        if (telemetryList[mid].dist < dist) low = mid + 1;
+        else high = mid - 1;
+      }
+      return telemetryList[Math.max(0, high)].cumGJumpM || 0.0;
+    }
+
+    /**
+     * Variación de retraso físico limpio entre [d1, d2] descontando saltos G; de recalibración de sonda/GPS:
+     * Cuando Crisartech inyecta un salto G; de +12 m o -16 m, el retraso oficial salta artificialmente en ΔG / v_of segundos.
+     * Esta función devuelve la pérdida o ganancia de tiempo debida únicamente a la velocidad real de las ruedas del coche.
+     */
+    function getCleanPhysicalDelayDelta(d1, d2, telemetryList, officialSegments, useP1 = false) {
+      if (!telemetryList || telemetryList.length === 0) return 0.0;
+      const rawDeltaDel = getInterpolatedDelay(d2, telemetryList, useP1) - getInterpolatedDelay(d1, telemetryList, useP1);
+      const jumpDeltaM = getInterpolatedGpsJumpM(d2, telemetryList) - getInterpolatedGpsJumpM(d1, telemetryList);
+      if (Math.abs(jumpDeltaM) < 0.5) return rawDeltaDel;
+      const dMid = 0.5 * (d1 + d2);
+      // El salto G; fue inyectado por el aparato Crisartech durante P1 a la velocidad oficial P1 vigente en ese metro
+      let vOfMid = getTheoreticalSpeed(dMid, officialSegments);
+      if (Array.isArray(telemetryList.p1Changes) && telemetryList.p1Changes.length > 0) {
+        for (let i = telemetryList.p1Changes.length - 1; i >= 0; i--) {
+          if (dMid >= telemetryList.p1Changes[i].dStart) {
+            vOfMid = telemetryList.p1Changes[i].v1;
+            break;
+          }
+        }
+      }
+      const vOfMs = Math.max(5.0, vOfMid / 3.6);
+      return rawDeltaDel + (jumpDeltaM / vOfMs);
     }
 
     // Curvature calculation between GPS coordinates
@@ -1398,13 +1571,11 @@
       if (telemetryList && telemetryList.length > 0) {
         const d1 = Math.max(0, dist - 80);
         const d2 = dist + 80;
-        const del1 = getInterpolatedDelay(d1, telemetryList);
-        const del2 = getInterpolatedDelay(d2, telemetryList);
-        const delSurge = (del2 - del1);
+        const delSurge = getCleanPhysicalDelayDelta(d1, d2, telemetryList, officialSegments);
         if (delSurge > 0.7) scoreFallback = Math.max(scoreFallback, 80);
         else if (delSurge > 0.3) scoreFallback = Math.max(scoreFallback, 50);
       } else {
-        const nearestCp = DEMO_CHECKPOINTS.find(cp => Math.abs(cp - dist) < 180);
+        const nearestCp = DEMO_CHECKPOINTS.find(cp => cp >= dist && (cp - dist) < 180);
         if (nearestCp && DEMO_DELAYS[nearestCp] > 1.8) {
           scoreFallback = Math.max(scoreFallback, 82);
         }
@@ -1416,29 +1587,37 @@
     // Detect real geographic start of curves using Telemetry inflection, GPS sinuosity & Official speed drops
     function findRealCurveStart(dLaunch, cpNext, telemetryList, officialSegments, L_estab) {
       let curveStart = Math.max(dLaunch + 80, cpNext - L_estab);
+      const hasRealTelem = telemetryList && telemetryList.length > 20;
 
-      // 1. Official speed drop check (organizer placed a media reduction ahead of curves)
+      // 1. Official speed drop check (solo si la caída de media oficial > 3 km/h ocurre al menos 125m después de dLaunch)
+      // Si el organizador bajó la media oficial antes de que empiecen las curvas reales (y en el log el coche aún no pierde tiempo ahí),
+      // no debemos recortar la zona de pre-carga a una astilla de 125m.
       if (officialSegments && officialSegments.length > 0) {
         for (let i = 0; i < officialSegments.length - 1; i++) {
           const seg = officialSegments[i];
           const nxt = officialSegments[i + 1];
-          if (seg.d > dLaunch + 60 && seg.d < cpNext - 40) {
-            if (nxt.v1 < seg.v1) { // Speed drops!
+          if (seg.d >= dLaunch + 125 && seg.d < cpNext - 40 && nxt.v1 < seg.v1 - 2.0) {
+            if (!hasRealTelem) {
               curveStart = Math.min(curveStart, seg.d);
+            } else {
+              const dDelAroundDrop = getCleanPhysicalDelayDelta(seg.d, Math.min(cpNext, seg.d + 100), telemetryList, officialSegments);
+              if (dDelAroundDrop > 0.20) {
+                curveStart = Math.min(curveStart, seg.d);
+              }
             }
           }
         }
       }
 
-      // 2. Real Telemetry Inflection Point: detect where the car starts losing time / braking
-      if (telemetryList && telemetryList.length > 0) {
+      // 2. Real Telemetry Inflection Point: detectar dónde empieza el coche a perder tiempo de forma sostenida
+      if (hasRealTelem) {
         const slice = telemetryList.filter(p => p.dist >= dLaunch && p.dist <= cpNext);
         if (slice.length > 5) {
           let minDelay = 999;
           let minPk = dLaunch;
           for (let p of slice) {
-            if (p.delay < minDelay) {
-              minDelay = p.delay;
+            if (p.delay <= minDelay + 0.12 && (p.dist - minPk) <= 260) {
+              if (p.delay < minDelay) minDelay = p.delay;
               minPk = p.dist;
             }
           }
@@ -1454,10 +1633,11 @@
         }
       }
 
-      // 3. GPS Sinuosity threshold: detect where road sinuosity exceeds 38%
-      for (let d = dLaunch + 60; d < cpNext - 50; d += 25) {
+      // 3. GPS Sinuosity threshold: detect where road sinuosity exceeds 55% (or 38% if no telemetry)
+      const sinThresh = hasRealTelem ? 56 : 38;
+      for (let d = dLaunch + 125; d < cpNext - 80; d += 25) {
         const sinScore = getAdversarialSinuosity(d, telemetryList, officialSegments);
-        if (sinScore >= 38) {
+        if (sinScore >= sinThresh) {
           curveStart = Math.min(curveStart, d);
           break;
         }
@@ -1475,17 +1655,21 @@
     
     function getRoadCurvatureRadius(dist, telemetryList) {
       if (!telemetryList || telemetryList.length < 8) return 999.0;
+      if (dist < telemetryList[0].dist - 30 || dist > telemetryList[telemetryList.length - 1].dist + 30) return 999.0;
       let idx = telemetryList.findIndex(p => p.dist >= dist);
       if (idx === -1) idx = telemetryList.length - 1;
-      const i0 = Math.max(0, idx - 3);
-      const i2 = Math.min(telemetryList.length - 1, idx + 3);
+      idx = Math.max(3, Math.min(telemetryList.length - 4, idx));
+      const i0 = idx - 3;
+      const i2 = idx + 3;
       const p1 = telemetryList[i0];
       const p2 = telemetryList[idx];
       const p3 = telemetryList[i2];
       
-      if (!p1 || !p2 || !p3 || !p1.lat || !p3.lat) return 999.0;
+      if (!p1 || !p2 || !p3 || !p1.lat || !p2.lat || !p3.lat) return 999.0;
+      const ds1 = p2.dist - p1.dist;
+      const ds2 = p3.dist - p2.dist;
       const ds = p3.dist - p1.dist;
-      if (ds < 10) return 999.0;
+      if (ds < 10 || ds1 < 2 || ds2 < 2) return 999.0;
       
       const dlat1 = (p2.lat - p1.lat) * 111139.0;
       const dlon1 = (p2.lon - p1.lon) * 111139.0 * Math.cos(p2.lat * Math.PI / 180.0);
@@ -1503,9 +1687,186 @@
       return kappa > 1e-4 ? (1.0 / kappa) : 999.0;
     }
 
+    /**
+     * Clasificador Físico de Régimen del Vehículo por Segmento [d1, d2] (Puntos 1, 2 y 3):
+     * - Punto 1: Distingue Régimen Regulado ("Desahogado Regulando" a 0,00 s con < 52% del Círculo de Kamm U_Kamm)
+     *            frente a Régimen Saturado ("A Fondo" con Delay > +0.80s o U_Kamm >= 0.72 y d(Delay_clean)/dd > 0).
+     * - Punto 2: Separa Saturación por Chasis/Curva (SATURADO_CHASIS, demanda lateral ay/(μ·g) >= 0.55 o R < 135m,
+     *            donde en Agua Set 2 aplica factor extra de grip húmedo √(μ_wet/μ_dry) ≈ 0.89)
+     *            frente a Saturación por Motor/Pendiente (SATURADO_MOTOR, salida de horquilla/subida con R >= 135m y baja ay,
+     *            donde el techo longitudinal aplica por igual a Seco y Agua).
+     * - Punto 3: Usa distancia cinemática continua kinDist y getCleanPhysicalDelayDelta libre de saltos G; de sonda/GPS.
+     */
+    function analyzeSegmentPhysicalRegime(d1, d2, dyn, telemetryList, officialSegments) {
+      const L = Math.max(10.0, d2 - d1);
+      const dtOf = Math.max(0.1, getTheoreticalTime(d2, officialSegments, false) - getTheoreticalTime(d1, officialSegments, false));
+      const vOf = (L / dtOf) * 3.6;
+      const axMax = (dyn && dyn.ax_ms2) ? dyn.ax_ms2 : 2.16;
+      const muMax = (dyn && dyn.mu) ? dyn.mu : 0.46;
+
+      if (!telemetryList || telemetryList.length <= 20 || d2 <= telemetryList[0].dist + 15 || d1 >= telemetryList[telemetryList.length - 1].dist - 15) {
+        let sumSin = 0, cnt = 0;
+        for (let m = d1 + 20; m <= d2 - 15; m += 40) {
+          sumSin += getAdversarialSinuosity(m, telemetryList, officialSegments);
+          cnt++;
+        }
+        const avgSin = cnt > 0 ? (sumSin / cnt) : getAdversarialSinuosity(0.5 * (d1 + d2), telemetryList, officialSegments);
+        return {
+          regime: avgSin >= 65 ? 'SATURADO_CHASIS' : 'DESAHOGADO_REGULANDO',
+          isSaturated: avgSin >= 65,
+          isChassisSat: avgSin >= 65,
+          isEngineSat: false,
+          isRegulatedEasy: avgSin < 45,
+          uKammAvg: avgSin / 100.0,
+          uKammPeak: avgSin / 90.0,
+          latRatioPeak: avgSin / 95.0,
+          cleanDelayDelta: 0.0,
+          vCleanLogKmh: vOf,
+          minRadiusM: avgSin >= 65 ? 65.0 : 280.0,
+          wetChassisFactor: avgSin >= 65 ? 0.89 : 1.0
+        };
+      }
+
+      const cleanDelayDelta = getCleanPhysicalDelayDelta(d1, d2, telemetryList, officialSegments);
+      const dtCleanLog = Math.max(0.2, dtOf + cleanDelayDelta);
+      const vCleanLogKmh = (L / dtCleanLog) * 3.6;
+      const avgDelay = 0.5 * (getInterpolatedDelay(d1, telemetryList) + getInterpolatedDelay(d2, telemetryList));
+      const cleanGrad100 = (cleanDelayDelta / L) * 100.0;
+
+      let sumKamm = 0, peakKamm = 0, peakLatRatio = 0, minR = 999.0, samples = 0, highSinMeters = 0;
+      const stepM = Math.max(25, Math.min(50, Math.floor(L / 4)));
+      for (let m = d1 + 20; m <= d2 - 15; m += stepM) {
+        const vRealKmh = getSmoothedRealSpeed(m, telemetryList, officialSegments);
+        const vPrevKmh = getSmoothedRealSpeed(Math.max(0, m - 35), telemetryList, officialSegments);
+        const vNextKmh = getSmoothedRealSpeed(m + 35, telemetryList, officialSegments);
+        const vMs = vRealKmh / 3.6;
+        const axLocal = Math.max(0.0, ((vNextKmh / 3.6) * (vNextKmh / 3.6) - (vPrevKmh / 3.6) * (vPrevKmh / 3.6)) / (2.0 * 70.0));
+        const R = getRoadCurvatureRadius(m, telemetryList);
+        if (R < minR) minR = R;
+        const ayLocal = R < 350.0 ? (vMs * vMs) / Math.max(10.0, R) : 0.0;
+        const lonRatio = Math.min(1.25, axLocal / Math.max(1.2, axMax));
+        const latRatio = Math.min(1.30, ayLocal / Math.max(3.0, muMax * 9.81));
+        const uKamm = Math.min(1.35, Math.sqrt(lonRatio * lonRatio + latRatio * latRatio));
+        sumKamm += uKamm;
+        if (uKamm > peakKamm) peakKamm = uKamm;
+        if (latRatio > peakLatRatio) peakLatRatio = latRatio;
+        if (getAdversarialSinuosity(m, telemetryList, officialSegments) >= 70) highSinMeters += stepM;
+        samples++;
+      }
+      const uKammAvg = samples > 0 ? (sumKamm / samples) : 0.35;
+
+      // Clasificación física en 4 regímenes:
+      const isLosingPace = (cleanDelayDelta > 0.25 && vCleanLogKmh < vOf - 0.5) || (cleanGrad100 >= 0.09 && avgDelay > 0.85);
+      const sinSpanThresh = Math.min(140, Math.max(45, (d2 - d1) * 0.55));
+      const isHighCornering = (peakLatRatio >= 0.55 || minR < 135.0 || highSinMeters >= sinSpanThresh);
+      let regime = 'DESAHOGADO_REGULANDO';
+      let isSaturated = false;
+      let isChassisSat = false;
+      let isEngineSat = false;
+      let isRegulatedEasy = false;
+
+      if (isLosingPace || (peakKamm >= 0.78 && cleanDelayDelta > 0.12)) {
+        isSaturated = true;
+        if (isHighCornering) {
+          regime = 'SATURADO_CHASIS';
+          isChassisSat = true;
+        } else {
+          regime = 'SATURADO_MOTOR';
+          isEngineSat = true;
+        }
+      } else if (cleanGrad100 <= -0.06 && vCleanLogKmh > vOf + 1.5) {
+        regime = 'DESAHOGADO_ATAQUE';
+        isRegulatedEasy = true;
+      } else {
+        // Zona Desahogada Regulando: piloto cerca de 0,00 s (o manteniendo media sin esfuerzo) con >48% de reserva en el Círculo de Kamm
+        regime = 'DESAHOGADO_REGULANDO';
+        isRegulatedEasy = (uKammAvg < 0.55 && cleanGrad100 <= 0.06);
+      }
+
+      // En Saturación por Chasis/Curva, el límite de velocidad en mojado cae con √(μ_wet / μ_dry) ≈ 0.89
+      const wetChassisFactor = isChassisSat ? 0.89 : 1.0;
+
+      return {
+        regime,
+        isSaturated,
+        isChassisSat,
+        isEngineSat,
+        isRegulatedEasy,
+        uKammAvg: Math.round(uKammAvg * 100) / 100,
+        uKammPeak: Math.round(peakKamm * 100) / 100,
+        latRatioPeak: Math.round(peakLatRatio * 100) / 100,
+        cleanDelayDelta: Math.round(cleanDelayDelta * 100) / 100,
+        vCleanLogKmh: Math.round(vCleanLogKmh * 100) / 100,
+        minRadiusM: Math.round(minR),
+        wetChassisFactor
+      };
+    }
+
+    /**
+     * Tope Cinemático Realista de Velocidad Media por Segmento [d1, d2]:
+     * Impide exigir en tramos cortos (ej. 125 m de 6177 a 6302) saltos imposibles como pasar de 48 km/h a 90 km/h de media.
+     * Integra:
+     * 1) Rampa de aceleración longitudinal ax modulada por la sinuosidad del segmento y frenada de salida (v0 -> vPeak -> vExit).
+     * 2) Techo empírico de la telemetría real (vCleanLogKmh libre de saltos G; + régimen de Kamm Regulado vs Saturado).
+     */
+    function getSegmentKinematicMaxSpeed(d1, d2, vEntryKmh, vExitCapKmh, vMaxCeiling, dyn, telemetryList, officialSegments) {
+      const L = Math.max(10.0, d2 - d1);
+      const baseV0 = Math.max(25.0, vEntryKmh || getTheoreticalSpeed(d1, officialSegments));
+      const baseVExit = Math.max(25.0, vExitCapKmh || baseV0);
+      const axMs2 = (dyn && dyn.ax_ms2) ? dyn.ax_ms2 : 2.16;
+
+      // 1. Sinuosidad media del segmento [d1, d2]
+      let sumSin = 0, cnt = 0;
+      for (let m = d1 + 20; m <= d2 - 15; m += 30) {
+        sumSin += getAdversarialSinuosity(m, telemetryList, officialSegments);
+        cnt++;
+      }
+      const avgSin = cnt > 0 ? (sumSin / cnt) : getAdversarialSinuosity(0.5 * (d1 + d2), telemetryList, officialSegments);
+
+      // Aceleración longitudinal efectiva sostenible (Círculo de Kamm en carretera revirada)
+      const sinFactor = Math.max(0.28, 1.0 - Math.max(0.0, avgSin - 20.0) / 85.0);
+      const aEff = Math.min(2.25, axMs2 * 0.72) * sinFactor;
+      const bEff = Math.max(3.4, aEff * 2.1);
+
+      // 2. Perfil trapezoidal/triangular (acelera desde v0 a vPeak y adecúa velocidad a vExit si el tramo siguiente es lento)
+      const v0Ms = baseV0 / 3.6;
+      const vExitMs = Math.max(v0Ms, baseVExit / 3.6);
+      const vPeakSq = (2.0 * aEff * bEff * L + bEff * v0Ms * v0Ms + aEff * vExitMs * vExitMs) / (aEff + bEff);
+      const vPeakMs = Math.min(vMaxCeiling / 3.6, Math.sqrt(Math.max(v0Ms * v0Ms, vPeakSq)));
+
+      const dAcc = Math.min(L, Math.max(0.0, (vPeakMs * vPeakMs - v0Ms * v0Ms) / (2.0 * aEff)));
+      const dDec = (L < 380) ? Math.min(L - dAcc, Math.max(0.0, (vPeakMs * vPeakMs - vExitMs * vExitMs) / (2.0 * bEff))) : 0.0;
+      const dCruise = Math.max(0.0, L - dAcc - dDec);
+
+      const tAcc = dAcc > 0.1 ? (2.0 * dAcc) / (v0Ms + vPeakMs) : 0.0;
+      const tDec = dDec > 0.1 ? (2.0 * dDec) / (vPeakMs + vExitMs) : 0.0;
+      const tCruise = dCruise / Math.max(5.0, vPeakMs);
+      const vAvgKinKmh = (L / Math.max(0.1, tAcc + tCruise + tDec)) * 3.6;
+
+      // 3. Techo empírico del Log Real según Régimen Físico (Desahogado Regulando vs Saturado Motor/Chasis, libre de saltos G;)
+      let vEmpCapKmh = vMaxCeiling;
+      if (telemetryList && telemetryList.length > 20) {
+        const regInfo = analyzeSegmentPhysicalRegime(d1, d2, dyn, telemetryList, officialSegments);
+        const vLogAvg = regInfo.vCleanLogKmh;
+        if (regInfo.isChassisSat && avgSin >= 55) {
+          vEmpCapKmh = Math.max(baseV0 + 2.5, vLogAvg + 5.5);
+        } else if (regInfo.isEngineSat) {
+          vEmpCapKmh = Math.max(baseV0 + 3.0, vLogAvg + 6.5);
+        } else if (avgSin >= 45 && L <= 250) {
+          vEmpCapKmh = Math.max(baseV0 + 6.0, vLogAvg + 12.5);
+        } else {
+          // DESAHOGADO_REGULANDO o DESAHOGADO_ATAQUE: el piloto iba regulando voluntariamente a 0,00s, tiene reserva hasta vAvgKinKmh
+          vEmpCapKmh = vMaxCeiling;
+        }
+      }
+
+      const rawCap = Math.min(vMaxCeiling, vAvgKinKmh, vEmpCapKmh);
+      return Math.max(baseV0, Math.round(rawCap * 100) / 100);
+    }
+
     function detectVehicleDynamics(pts) {
       if (!pts || pts.length < 10) {
-        return { ax: 0.22, ax_ms2: 2.16, mu: 0.46, gpsQuality: 100, isEmpirical: false };
+        return { ax: 0.22, ax_ms2: 2.16, mu: 0.46, gpsQuality: 100, gJumpsCount: 0, isEmpirical: false };
       }
       
       const accels = [];
@@ -1515,28 +1876,29 @@
         const p = u.split(':');
         return p.length === 3 ? parseFloat(p[0])*3600 + parseFloat(p[1])*60 + parseFloat(p[2]) : 0;
       };
+      const getKinD = (pt) => (pt.kinDist !== undefined ? pt.kinDist : pt.dist);
 
       for (let i = 2; i < pts.length - 2; i++) {
         const t0 = pts[i-2].tReal !== null && pts[i-2].tReal !== undefined ? pts[i-2].tReal : parseT(pts[i-2].utc);
         const t2 = pts[i+2].tReal !== null && pts[i+2].tReal !== undefined ? pts[i+2].tReal : parseT(pts[i+2].utc);
-        const d0 = pts[i-2].dist;
-        const d2 = pts[i+2].dist;
+        const d0 = getKinD(pts[i-2]);
+        const d2 = getKinD(pts[i+2]);
         const dt = t2 - t0;
         const dd = d2 - d0;
         
         if (dt > 0.3 && dd > 0) {
           const v_ms = dd / dt;
           const v_kmh = v_ms * 3.6;
-          if (v_kmh >= 25 && v_kmh <= 100) {
+          if (v_kmh >= 25 && v_kmh <= 105) {
             const t1m = pts[i-1].tReal !== null && pts[i-1].tReal !== undefined ? pts[i-1].tReal : parseT(pts[i-1].utc);
             const t1p = pts[i+1].tReal !== null && pts[i+1].tReal !== undefined ? pts[i+1].tReal : parseT(pts[i+1].utc);
             const ti = pts[i].tReal !== null && pts[i].tReal !== undefined ? pts[i].tReal : parseT(pts[i].utc);
             const dt_step = t1p - t1m;
             if (dt_step > 0.1) {
-              const dv = (pts[i+2].dist - pts[i].dist) / Math.max(0.1, t2 - ti) -
-                         (pts[i].dist - pts[i-2].dist) / Math.max(0.1, ti - t0);
+              const dv = (getKinD(pts[i+2]) - getKinD(pts[i])) / Math.max(0.1, t2 - ti) -
+                         (getKinD(pts[i]) - getKinD(pts[i-2])) / Math.max(0.1, ti - t0);
               const ax = dv / Math.max(0.1, dt * 0.5);
-              if (ax > 0.4 && ax < 5.0) {
+              if (ax > 0.4 && ax < 4.5) {
                 accels.push(ax);
               }
             }
@@ -1552,13 +1914,13 @@
       }
       const ax_g = Math.round((ax_eff / 9.81) * 100) / 100;
 
-      // Deducción de agarre lateral en curvas lentas (R < 60m)
+      // Deducción de agarre lateral en curvas lentas (R < 60m) usando distancia cinemática kinDist libre de saltos G;
       const ayList = [];
       for (let i = 4; i < validGps.length - 4; i += 2) {
         const p1 = validGps[i-3];
         const p2 = validGps[i];
         const p3 = validGps[i+3];
-        const ds = p3.dist - p1.dist;
+        const ds = getKinD(p3) - getKinD(p1);
         if (ds < 15) continue;
         
         const dlat1 = (p2.lat - p1.lat) * 111139.0;
@@ -1576,7 +1938,9 @@
         const kappa = Math.abs(dh / ds);
         if (kappa > 0.016) {
           const radius = 1.0 / kappa;
-          const dt = parseT(p3.utc) - parseT(p1.utc);
+          const t3 = p3.tReal !== null && p3.tReal !== undefined ? p3.tReal : parseT(p3.utc);
+          const t1 = p1.tReal !== null && p1.tReal !== undefined ? p1.tReal : parseT(p1.utc);
+          const dt = t3 - t1;
           if (dt > 0.2) {
             const v = ds / dt;
             const ay = (v * v) / radius;
@@ -1595,12 +1959,14 @@
       }
       const mu_g = Math.round(mu_eff * 100) / 100;
       const gpsRatio = Math.round((validGps.length / Math.max(1, pts.length)) * 100);
+      const gJumpsCount = (pts.gEvents && Array.isArray(pts.gEvents)) ? pts.gEvents.length : 0;
 
       return {
         ax: Math.max(0.16, Math.min(0.40, ax_g)),
         ax_ms2: Math.max(0.16, Math.min(0.40, ax_g)) * 9.81,
         mu: Math.max(0.35, Math.min(0.85, mu_g)),
         gpsQuality: gpsRatio,
+        gJumpsCount,
         isEmpirical: accels.length > 10
       };
     }
@@ -1612,7 +1978,10 @@
       const lblGps = document.getElementById('lbl-dyn-gps');
       if (lblAx) lblAx.textContent = `ax: ${dyn.ax.toFixed(2)} g`;
       if (lblMu) lblMu.textContent = `μ: ${dyn.mu.toFixed(2)} g`;
-      if (lblGps) lblGps.textContent = `GPS: ${dyn.gpsQuality}%`;
+      if (lblGps) {
+        const gStr = dyn.gJumpsCount > 0 ? ` · ${dyn.gJumpsCount} G; despike` : '';
+        lblGps.textContent = `GPS: ${dyn.gpsQuality}%${gStr}`;
+      }
     }
 
     /**
@@ -1629,9 +1998,8 @@
         const W = 60.0; // Semiventana de suavizado (120m total)
         const samples = [];
         for (let d = 100; d <= maxD - 100; d += 50) {
-          const delFwd = getInterpolatedDelay(d + W, telemetryList);
-          const delBwd = getInterpolatedDelay(d - W, telemetryList);
-          const grad100m = ((delFwd - delBwd) / (2 * W)) * 100.0;
+          const cleanDelta = getCleanPhysicalDelayDelta(d - W, d + W, telemetryList, officialSegments);
+          const grad100m = (cleanDelta / (2 * W)) * 100.0;
           const curDel = getInterpolatedDelay(d, telemetryList);
           samples.push({ d, delay: curDel, grad: grad100m });
         }
@@ -1750,10 +2118,8 @@
             }
           }
 
-          // 2b. Transición cinemática real por micro-segmento (alejamiento vs acercamiento significativo a la media)
-          const delFwd = getInterpolatedDelay(d + 50, telemetryList);
-          const delBwd = getInterpolatedDelay(d - 50, telemetryList);
-          const dDel100 = delFwd - delBwd; // >= 0.45s/100m = pérdida sostenida real
+          // 2b. Transición cinemática real por micro-segmento libre de saltos G; (alejamiento vs acercamiento significativo a la media)
+          const dDel100 = getCleanPhysicalDelayDelta(d - 50, d + 50, telemetryList, officialSegments); // >= 0.45s/100m = pérdida sostenida real
           const isLossNow = dDel100 >= 0.45;
           if (isLossNow !== inLoss) {
             runLoss += 50;
@@ -1793,23 +2159,26 @@
       return fallbackOfficial;
     }
 
-    // Velocidad real suavizada del coche en P1 a partir del reloj UTC y distancia (±60m para evitar picos 1Hz)
+    // Velocidad real suavizada del coche en P1 a partir del reloj UTC y distancia cinemática kinDist libre de saltos G; (±60m)
     function getSmoothedRealSpeed(dist, telemetryList, p1Official) {
       if (!telemetryList || telemetryList.length < 4) return getTheoreticalSpeed(dist, p1Official);
       const dMin = Math.max(0, dist - 60);
       const dMax = dist + 60;
       const slice = telemetryList.filter(p => p.dist >= dMin && p.dist <= dMax && p.tReal !== null);
       if (slice.length >= 2) {
-        const dd = slice[slice.length - 1].dist - slice[0].dist;
-        const dt = slice[slice.length - 1].tReal - slice[0].tReal;
-        if (dd >= 25 && dt >= 1.2) {
+        const firstP = slice[0], lastP = slice[slice.length - 1];
+        const k0 = firstP.kinDist !== undefined ? firstP.kinDist : firstP.dist;
+        const k1 = lastP.kinDist !== undefined ? lastP.kinDist : lastP.dist;
+        const dd = k1 - k0;
+        const dt = lastP.tReal - firstP.tReal;
+        if (dd >= 22 && dt >= 1.2) {
           return Math.max(15.0, Math.min(135.0, (dd / dt) * 3.6));
         }
       }
       return getTheoreticalSpeed(dist, p1Official);
     }
 
-    // Envolvente física real del vehículo para Pasada 2 (separa zonas reguladas de zonas saturadas + barrido ax/frenada)
+    // Envolvente física real del vehículo para Pasada 2 (separa zonas reguladas de zonas saturadas por Chasis/Motor + barrido ax/frenada)
     function buildP2PhysicalEnvelope(telemetryList, p1Official, p2Official, vMaxStraight, dyn, p2GripMargin = 0.0) {
       const totalDist = p2Official[p2Official.length - 1].d;
       const ds = 20;
@@ -1817,41 +2186,44 @@
       const gridDs = new Array(nSteps);
       const vCapMs = new Array(nSteps);
       const saturatedMask = new Array(nSteps);
+      const saturationTypes = new Array(nSteps);
 
       const gpsValidCount = telemetryList ? telemetryList.filter(p => p.lat !== null && p.lon !== null).length : 0;
       const hasGpsP2 = gpsValidCount >= 10;
+      const axMax = (dyn && dyn.ax_ms2) ? dyn.ax_ms2 : 2.16;
+      const muMax = Math.max(0.35, dyn ? dyn.mu : 0.46);
       for (let i = 0; i < nSteps; i++) {
         const d = Math.min(totalDist, i * ds);
         gridDs[i] = d;
         const vOfP1 = getTheoreticalSpeed(d, p1Official);
         const vRealP1 = getSmoothedRealSpeed(d, telemetryList, p1Official);
         const R = hasGpsP2 ? getRoadCurvatureRadius(d, telemetryList) : 999.0;
-        const effMu = Math.max(0.35, dyn.mu) * (1.0 - p2GripMargin);
+        const effMu = muMax * (1.0 - p2GripMargin);
         const vCurveMax = hasGpsP2
           ? ((R < 300) ? 3.6 * Math.sqrt(effMu * 9.81 * R) : vMaxStraight)
           : Math.min(vMaxStraight, vOfP1 + 12.0);
         const ayP1 = (hasGpsP2 && R < 300) ? Math.pow(vRealP1 / 3.6, 2) / Math.max(8, R) : 0;
+        const latRatio = ayP1 / (muMax * 9.81);
 
-        // Gradiente real de P1 usando delayP1 (con guarda si d+50 supera el último punto)
-        let idxFwd = telemetryList.findIndex(p => p.dist >= d + 50);
-        if (idxFwd === -1) idxFwd = telemetryList.length - 1;
-        let idxBwd = telemetryList.findIndex(p => p.dist >= Math.max(0, d - 50));
-        if (idxBwd === -1) idxBwd = 0;
-        let gradP1 = 0;
-        if (idxFwd >= 0 && idxBwd >= 0 && telemetryList[idxFwd] && telemetryList[idxBwd]) {
-          const delF = telemetryList[idxFwd].delayP1 !== undefined ? telemetryList[idxFwd].delayP1 : telemetryList[idxFwd].delay;
-          const delB = telemetryList[idxBwd].delayP1 !== undefined ? telemetryList[idxBwd].delayP1 : telemetryList[idxBwd].delay;
-          gradP1 = delF - delB;
-        }
+        // Gradiente físico limpio de P1 (sin saltos G;, leyendo explícitamente delayP1 con useP1=true)
+        const gradP1 = getCleanPhysicalDelayDelta(Math.max(0, d - 50), Math.min(totalDist, d + 50), telemetryList, p1Official, true);
+        const curDelP1 = getInterpolatedDelay(d, telemetryList, true);
 
-        const isSaturated = (gradP1 > 0.25 && vRealP1 < vOfP1 - 2.0) ||
-                            (ayP1 >= 0.85 * Math.max(0.45, dyn.mu) * 9.81);
+        const isChassisSat = (latRatio >= 0.72) || (gradP1 > 0.22 && (latRatio >= 0.52 || R < 135));
+        const isEngineSat = !isChassisSat && (gradP1 > 0.25 && (vRealP1 < vOfP1 - 1.5 || curDelP1 > 0.85));
+        const isSaturated = isChassisSat || isEngineSat;
         saturatedMask[i] = isSaturated;
+        saturationTypes[i] = isChassisSat ? 'SATURADO_CHASIS' : (isEngineSat ? 'SATURADO_MOTOR' : 'DESAHOGADO_REGULANDO');
 
         let capKmh;
-        if (isSaturated) {
-          capKmh = Math.max(20.0, vRealP1 * (1.0 - p2GripMargin * 0.5));
+        if (isChassisSat) {
+          // Saturación por curva/chasis: sensible al margen de agarre lateral p2GripMargin
+          capKmh = Math.max(20.0, vRealP1 * (1.0 - p2GripMargin * 0.6));
+        } else if (isEngineSat) {
+          // Saturación por motor/pendiente en subida o salida de horquilla: techo longitudinal empírico vRealP1
+          capKmh = Math.max(20.0, vRealP1 * (1.0 - p2GripMargin * 0.15));
         } else {
+          // Zona Desahogada Regulando (piloto manteniendo 0,00s con reserva en el Círculo de Kamm)
           capKmh = Math.min(vMaxStraight, Math.max(vRealP1, vCurveMax));
         }
         vCapMs[i] = Math.max(5.5, capKmh / 3.6);
@@ -1893,7 +2265,7 @@
         const dMid = 0.5 * (gridDs[i] + gridDs[i - 1]);
         const vOfP1Ms = getTheoreticalSpeed(dMid, p1Official) / 3.6;
         const vOfP2Ms = getTheoreticalSpeed(dMid, p2Official) / 3.6;
-        const dDelP1 = interpP1Del(gridDs[i]) - interpP1Del(gridDs[i - 1]);
+        const dDelP1 = getCleanPhysicalDelayDelta(gridDs[i - 1], gridDs[i], telemetryList, p1Official, true);
         const dtOfP1 = stepD / vOfP1Ms;
         const dtOfP2 = stepD / vOfP2Ms;
         const dtActualP1 = Math.max(0.15, dtOfP1 + dDelP1);
@@ -1920,20 +2292,36 @@
             extraDeficit = Math.max(0, extraDeficit - spareStep);
           }
         } else if (vOfP2Ms < vOfP1Ms - (0.05 / 3.6)) {
-          const dtTarget = satMid
-            ? stepD / Math.max(4.0, Math.min(effCapMs, Math.min(vActualP1Ms, vOfP2Ms)))
-            : stepD / Math.max(4.0, Math.min(effCapMs, vOfP2Ms));
-          extraDeficit += (dtTarget - dtOfP2);
+          const vRealP2Ms = satMid ? Math.min(effCapMs, vActualP1Ms, vOfP2Ms) : Math.min(effCapMs, vOfP2Ms);
+          const dtTarget = stepD / Math.max(4.0, vRealP2Ms);
+          const p1LossStep = Math.max(0, dtActualP1 - dtOfP1);
+          const p2LossStep = Math.max(0, dtTarget - dtOfP2);
+          if (satMid || vOfP2Ms > effCapMs || p1LossStep > 0) {
+            extraDeficit += (p2LossStep - p1LossStep);
+          } else if (extraDeficit > 0) {
+            const dtCap = stepD / Math.max(4.0, effCapMs);
+            const spareStep = Math.max(0, (dtOfP2 - dtCap) * 0.85);
+            extraDeficit = Math.max(0, extraDeficit - spareStep);
+          }
         }
-        p2SimDelay[i] = interpP1Del(gridDs[i]) + extraDeficit;
+        const p1DelHere = interpP1Del(gridDs[i]);
+        if (extraDeficit < 0 && p1DelHere <= 0.05) {
+          extraDeficit = 0;
+        }
+        p2SimDelay[i] = Math.max(Math.min(0, p1DelHere), p1DelHere + extraDeficit);
       }
 
-      return { gridDs, vCapKmh: vCapMs.map(v => v * 3.6), p2SimDelay, saturatedMask };
+      return { gridDs, vCapKmh: vCapMs.map(v => v * 3.6), p2SimDelay, saturatedMask, saturationTypes };
     }
 
     // Re-proyecta el log de P1 sobre p2Official cuando difiere de P1 (mantiene invariante el backtest ΔV = 0)
     function reprojectTelemetryForP2(telemetryList, p1Official, p2Official, vMaxStraight, dyn, p2GripMargin = 0.0) {
       if (!telemetryList || telemetryList.length < 10) return { active: false, avgDv: 0, warnings: [] };
+
+      // Restaurar siempre p.delay = p.delayP1 antes de evaluar o construir la envolvente física para evitar contaminación acumulativa en re-ejecuciones P2
+      telemetryList.forEach(p => {
+        if (p.delayP1 !== undefined) p.delay = p.delayP1;
+      });
 
       // Verificar si p2Official difiere realmente de p1Official (muestreando fronteras y puntos medios)
       let sumDv = 0, samples = 0, maxAbsDv = 0;
@@ -2007,6 +2395,7 @@
 
       const totalDist = userOfficialSegments[userOfficialSegments.length - 1].d;
       const totalOfTime = getTheoreticalTime(totalDist, userOfficialSegments);
+      if (stages[activeStageIdx]) stages[activeStageIdx].hasManualEdits = false;
       const L_estab = parseInt(document.getElementById('rng-margin').value) || 180;
       const maxBuffer = parseFloat(document.getElementById('rng-buffer').value) || 2.5;
       const deltaSet2 = parseFloat(document.getElementById('rng-set2').value) || -5.0;
@@ -2060,6 +2449,7 @@
       if (adversarialActive && userCheckpoints.length > 0) {
         for (let k = 0; k < userCheckpoints.length; k++) {
           const cp = userCheckpoints[k];
+          if (cp <= 0 || cp > totalDist) continue;
           const cpPrev = k > 0 ? userCheckpoints[k - 1] : 0;
           const cpDistGap = cp - cpPrev;
           const isCoupled = (k > 0 && cpDistGap < 400); // Acoplamiento táctico en controles contiguos (<400m)
@@ -2113,11 +2503,11 @@
             const dPostCp = cp;
 
             if (dSlowAdj - dLaunch >= 120 && dInvarianceEntry - dSlowAdj >= 120) {
-              // Verificar que el tramo de lanzamiento [dLaunch, dSlowAdj] no sea ya una zona de pérdida en el log real
+              // Verificar que el tramo de lanzamiento [dLaunch, dSlowAdj] no sea ya una zona saturada de pérdida en el log real (libre de saltos G;)
               let launchIsLoss = false;
               if (userTelemetry.length > 20) {
                 const dtOfL = Math.max(0.1, getTheoreticalTime(dSlowAdj, userOfficialSegments) - getTheoreticalTime(dLaunch, userOfficialSegments));
-                const dDelL = getInterpolatedDelay(dSlowAdj, userTelemetry) - getInterpolatedDelay(dLaunch, userTelemetry);
+                const dDelL = getCleanPhysicalDelayDelta(dLaunch, dSlowAdj, userTelemetry, userOfficialSegments);
                 if (dDelL > 0.25 && ((dSlowAdj - dLaunch) / (dtOfL + dDelL)) * 3.6 < baseOfficialSpeed - 2.0) {
                   launchIsLoss = true;
                 }
@@ -2133,12 +2523,14 @@
                 ? Math.max(maxBuffer * severity, Math.max(0, timeLoss))
                 : (maxBuffer * severity);
 
-              // CAPACIDAD FÍSICA REAL DE LA RECTA (Clamping por distancia y rampa)
+              // CAPACIDAD FÍSICA REAL DE LA RECTA (Clamping por distancia, rampa de aceleración y techo empírico del log)
               const distStraight = Math.max(15, dSlowAdj - dLaunch);
+              const vEntryTrap = getTheoreticalSpeed(Math.max(0, dLaunch), userOfficialSegments);
+              const vExitTrap = getTheoreticalSpeed(Math.max(0, dSlowAdj), userOfficialSegments);
+              const kinMaxLaunchV1 = getSegmentKinematicMaxSpeed(dLaunch, dSlowAdj, vEntryTrap, vExitTrap, dynamicVMax, dyn, userTelemetry, userOfficialSegments);
               const vOfMs = baseOfficialSpeed / 3.6;
-              const vAttMs = dynamicVMax / 3.6;
-              const rampTimeLoss = (vAttMs - vOfMs) / (2 * Math.max(0.12, kammAx) * 9.81);
-              const maxPhysicalBuffer = Math.max(0.0, (distStraight * (1 / vOfMs - 1 / vAttMs)) - (rampTimeLoss * 0.45));
+              const vAttMs = Math.max(vOfMs, kinMaxLaunchV1 / 3.6);
+              const maxPhysicalBuffer = Math.max(0.0, distStraight * (1 / vOfMs - 1 / vAttMs));
               const appliedBuffer = Math.min(requestedBuffer, maxPhysicalBuffer);
 
               adversarialTraps.push({
@@ -2191,8 +2583,10 @@
       }
       adversarialTraps.forEach(trap => {
         for (const n of Array.from(nodesSet)) {
-          if (n > trap.launchNode && n < trap.invarianceNode && n !== trap.slowNode && !realOfficialDropWalls.includes(n) && !userCheckpoints.includes(n)) {
-            nodesSet.delete(n);
+          if (n > trap.launchNode && n < trap.invarianceNode && n !== trap.slowNode && !userCheckpoints.includes(n)) {
+            if (!realOfficialDropWalls.includes(n) || Math.abs(n - trap.slowNode) < 120 || Math.abs(n - trap.launchNode) < 120 || Math.abs(trap.invarianceNode - n) < 120) {
+              nodesSet.delete(n);
+            }
           }
         }
       });
@@ -2229,8 +2623,12 @@
               const prevEstNode = estIdx > 0 ? nodes[estIdx - 1] : 0;
               const dtEstDryOf = getTheoreticalTime(estabNode, userOfficialSegments, false) - getTheoreticalTime(prevEstNode, userOfficialSegments, false);
               const dtEstWetOf = getTheoreticalTime(estabNode, userOfficialSegments, true) - getTheoreticalTime(prevEstNode, userOfficialSegments, true);
-              const maxEstDry = Math.max(0, dtEstDryOf - (estabNode - prevEstNode) / (vMaxStraight / 3.6) - 0.05);
-              const maxEstWet = Math.max(0, dtEstWetOf - (estabNode - prevEstNode) / (vMaxWet / 3.6) - 0.05);
+              const vEstEntry = getTheoreticalSpeed(prevEstNode, userOfficialSegments);
+              const vEstExit = getTheoreticalSpeed(estabNode, userOfficialSegments);
+              const kinEstDryMax = getSegmentKinematicMaxSpeed(prevEstNode, estabNode, vEstEntry, vEstExit, vMaxStraight, dyn, userTelemetry, userOfficialSegments);
+              const kinEstWetMax = Math.min(vMaxWet, Math.max(22.0, kinEstDryMax + deltaSet2));
+              const maxEstDry = Math.max(0, dtEstDryOf - (estabNode - prevEstNode) / (kinEstDryMax / 3.6) - 0.05);
+              const maxEstWet = Math.max(0, dtEstWetOf - (estabNode - prevEstNode) / (kinEstWetMax / 3.6) - 0.05);
               const appliedBuf = Math.min(maxBuffer, delOf * 0.35, maxEstDry);
               const appliedBufWet = Math.min(appliedBuf * 0.85, maxEstWet);
               targetTimes[estabNode] = Math.max(0, getTheoreticalTime(estabNode, userOfficialSegments, false) - appliedBuf);
@@ -2240,15 +2638,19 @@
         }
       });
 
-      // Aplicar Carga Táctica Adversarial (Seco y Agua con sus propios tiempos de paso, acotado a vMax físico):
+      // Aplicar Carga Táctica Adversarial (Seco y Agua con sus propios tiempos de paso, acotado al techo cinemático real del segmento):
       adversarialTraps.forEach(trap => {
         if (targetTimes[trap.slowNode] !== undefined) {
           const slowIdx = nodes.indexOf(trap.slowNode);
           const prevSlowNode = slowIdx > 0 ? nodes[slowIdx - 1] : 0;
           const dtSlowDryOf = getTheoreticalTime(trap.slowNode, userOfficialSegments, false) - getTheoreticalTime(prevSlowNode, userOfficialSegments, false);
           const dtSlowWetOf = getTheoreticalTime(trap.slowNode, userOfficialSegments, true) - getTheoreticalTime(prevSlowNode, userOfficialSegments, true);
-          const maxTrapDry = Math.max(0, dtSlowDryOf - (trap.slowNode - prevSlowNode) / (vMaxStraight / 3.6) - 0.05);
-          const maxTrapWet = Math.max(0, dtSlowWetOf - (trap.slowNode - prevSlowNode) / (vMaxWet / 3.6) - 0.05);
+          const vSlowEntry = getTheoreticalSpeed(prevSlowNode, userOfficialSegments);
+          const vSlowExit = getTheoreticalSpeed(trap.slowNode, userOfficialSegments);
+          const kinTrapDryMax = getSegmentKinematicMaxSpeed(prevSlowNode, trap.slowNode, vSlowEntry, vSlowExit, vMaxStraight, dyn, userTelemetry, userOfficialSegments);
+          const kinTrapWetMax = Math.min(vMaxWet, Math.max(22.0, kinTrapDryMax + deltaSet2));
+          const maxTrapDry = Math.max(0, dtSlowDryOf - (trap.slowNode - prevSlowNode) / (kinTrapDryMax / 3.6) - 0.02);
+          const maxTrapWet = Math.max(0, dtSlowWetOf - (trap.slowNode - prevSlowNode) / (kinTrapWetMax / 3.6) - 0.02);
           const bufDry = Math.min(trap.bufferGain, maxTrapDry);
           const bufWet = Math.min(trap.bufferGain * 0.85, maxTrapWet);
           const tOfSlow = getTheoreticalTime(trap.slowNode, userOfficialSegments, false);
@@ -2321,9 +2723,10 @@
       });
       userOptSegments = consolidateSegments(userOptSegments, deltaSet2, trapWalls);
 
-      // Adaptación Dinámica al Log Real por Microsegmentos (sin topes fijos):
-      // Donde el log pierde tiempo respecto a la media oficial (V_log < V_of), la media optimizada no puede superar la velocidad real del coche (V_log);
-      // el tiempo extra se recupera adelantando en las zonas fáciles/rectas donde el log demuestra capacidad ociosa hasta vMaxStraight.
+      // Adaptación Dinámica al Log Real por Microsegmentos (Puntos 1, 2 y 3):
+      // - Donde el log pierde tiempo real (sin saltos G;), separa Saturación Chasis/Curva vs Saturación Motor/Pendiente;
+      // - En Saturación Chasis/Curva aplica además factor de agarre en mojado √(μ_wet/μ_dry) ≈ 0.89 para Set 2 (Agua);
+      // - El tiempo extra se recupera adelantando en las Zonas Desahogadas Reguladas donde el Círculo de Kamm tiene >48% de reserva.
       if (userTelemetry.length > 20 && userOptSegments.length > 1) {
         const segMetrics = userOptSegments.map((seg, idx) => {
           const d1 = idx > 0 ? userOptSegments[idx - 1].d : 0;
@@ -2331,20 +2734,27 @@
           const distM = Math.max(1, d2 - d1);
           const dtOf = Math.max(0.1, getTheoreticalTime(d2, userOfficialSegments) - getTheoreticalTime(d1, userOfficialSegments));
           const vOf = (distM / dtOf) * 3.6;
-          const dDel = getInterpolatedDelay(d2, userTelemetry) - getInterpolatedDelay(d1, userTelemetry);
+          const regInfo = analyzeSegmentPhysicalRegime(d1, d2, dyn, userTelemetry, userOfficialSegments);
+          const dDel = regInfo.cleanDelayDelta;
           const dtLog = Math.max(0.2, dtOf + dDel);
-          const vLog = (distM / dtLog) * 3.6;
+          const vLog = regInfo.vCleanLogKmh;
           let highSinMeters = 0;
           let maxMicroLoss = 0;
           for (let m = d1 + 25; m < d2 - 25; m += 50) {
             if (getAdversarialSinuosity(m, userTelemetry, userOfficialSegments) >= 70) {
               highSinMeters += 50;
             }
-            const mLoss = getInterpolatedDelay(Math.min(d2, m + 50), userTelemetry) - getInterpolatedDelay(Math.max(d1, m - 50), userTelemetry);
+            const mLoss = getCleanPhysicalDelayDelta(Math.max(d1, m - 50), Math.min(d2, m + 50), userTelemetry, userOfficialSegments);
             if (mLoss > maxMicroLoss) maxMicroLoss = mLoss;
           }
-          const isLossZone = (dDel > 0.25 && vLog < vOf - 0.5) || (highSinMeters >= 150 && maxMicroLoss > 0.10) || (highSinMeters >= 150 && seg.v1 > Math.max(65.0, vLog + 1.5));
-          return { d1, d2, distM, dtOf, vOf, dDel, vLog, highSinMeters, isLossZone };
+          const isLossZone = regInfo.isSaturated || (dDel > 0.25 && vLog < vOf - 0.5) || (highSinMeters >= 150 && maxMicroLoss > 0.10) || (highSinMeters >= 150 && seg.v1 > Math.max(65.0, vLog + 1.5));
+          const vEntrySeg = idx > 0 ? userOptSegments[idx - 1].v1 : vOf;
+          const vExitSeg = idx < userOptSegments.length - 1 ? Math.min(userOptSegments[idx + 1].v1, vOf) : vOf;
+          const kinMaxV1 = getSegmentKinematicMaxSpeed(d1, d2, vEntrySeg, vExitSeg, vMaxStraight, dyn, userTelemetry, userOfficialSegments);
+          const kinMaxV2 = Math.min(vMaxWet, Math.max(22.0, kinMaxV1 + deltaSet2));
+          seg.regime = regInfo.regime;
+          seg.uKammAvg = regInfo.uKammAvg;
+          return { d1, d2, distM, dtOf, vOf, dDel, vLog, highSinMeters, isLossZone, kinMaxV1, kinMaxV2, regInfo };
         });
 
         // Balanceo LOCAL por ventana de control [i-2 .. i+2] para Seco (v1):
@@ -2373,9 +2783,10 @@
           neighbors.forEach(j => {
             const mj = segMetrics[j];
             const sj = userOptSegments[j];
-            if (!mj.isLossZone && mj.highSinMeters < 100 && sj.v1 < vMaxStraight - 0.2) {
-              const cCapDry = (mj.distM / (sj.v1 / 3.6)) - (mj.distM / (vMaxStraight / 3.6));
-              const jWMax = Math.min(vMaxWet, Math.max(22.0, vMaxStraight - 1.5));
+            const jTopDry = mj.kinMaxV1;
+            if (!mj.isLossZone && mj.highSinMeters < 100 && sj.v1 < jTopDry - 0.2) {
+              const cCapDry = (mj.distM / (sj.v1 / 3.6)) - (mj.distM / (jTopDry / 3.6));
+              const jWMax = Math.min(mj.kinMaxV2, Math.max(22.0, jTopDry - 1.5));
               const cCapWet = sj.v2 < jWMax - 0.2 ? ((mj.distM / (sj.v2 / 3.6)) - (mj.distM / (jWMax / 3.6))) : 0;
               const cCap = Math.min(cCapDry, Math.max(0, cCapWet));
               if (cCap > 0.05) availLocal += cCap;
@@ -2391,13 +2802,14 @@
               if (rem <= 0.05) break;
               const mj = segMetrics[j];
               const sj = userOptSegments[j];
-              if (mj.isLossZone || mj.highSinMeters >= 100 || sj.v1 >= vMaxStraight - 0.2) continue;
+              const jTopDry = mj.kinMaxV1;
+              if (mj.isLossZone || mj.highSinMeters >= 100 || sj.v1 >= jTopDry - 0.2) continue;
               const cDt = mj.distM / (sj.v1 / 3.6);
-              const mDt = mj.distM / (vMaxStraight / 3.6);
+              const mDt = mj.distM / (jTopDry / 3.6);
               const cap = cDt - mDt;
               if (cap > 0.05) {
                 const take = Math.min(rem, cap);
-                sj.v1 = Math.round(Math.min(vMaxStraight, (mj.distM / (cDt - take)) * 3.6) * 100) / 100;
+                sj.v1 = Math.round(Math.min(jTopDry, (mj.distM / (cDt - take)) * 3.6) * 100) / 100;
                 rem -= take;
               }
             }
@@ -2411,11 +2823,12 @@
               for (const j of neighbors) {
                 if (remSin <= 0.05) break;
                 const mj = segMetrics[j], sj = userOptSegments[j];
-                if (mj.isLossZone || mj.highSinMeters >= 100 || sj.v1 >= vMaxStraight - 0.2) continue;
-                const cDt = mj.distM / (sj.v1 / 3.6), mDt = mj.distM / (vMaxStraight / 3.6);
+                const jTopDry = mj.kinMaxV1;
+                if (mj.isLossZone || mj.highSinMeters >= 100 || sj.v1 >= jTopDry - 0.2) continue;
+                const cDt = mj.distM / (sj.v1 / 3.6), mDt = mj.distM / (jTopDry / 3.6);
                 if (cDt - mDt > 0.05) {
                   const take = Math.min(remSin, cDt - mDt);
-                  sj.v1 = Math.round(Math.min(vMaxStraight, (mj.distM / (cDt - take)) * 3.6) * 100) / 100;
+                  sj.v1 = Math.round(Math.min(jTopDry, (mj.distM / (cDt - take)) * 3.6) * 100) / 100;
                   remSin -= take;
                 }
               }
@@ -2423,14 +2836,19 @@
           }
         }
 
-        // Balanceo LOCAL independiente de Set 2 (Agua) respetando sus propios tiempos de paso y v2 < v1
+        // Balanceo LOCAL independiente de Set 2 (Agua) diferenciando Saturación por Chasis/Curva vs Saturación por Motor/Pendiente (Punto 2):
         for (let i = 0; i < userOptSegments.length; i++) {
           const seg = userOptSegments[i];
           const m = segMetrics[i];
           const dtOfWet = Math.max(0.1, getTheoreticalTime(m.d2, userOfficialSegments, true) - getTheoreticalTime(m.d1, userOfficialSegments, true));
           const vOfWet = (m.distM / dtOfWet) * 3.6;
+          // Si es SATURADO_CHASIS (límite de agarre lateral en curva cerrada), en Agua se aplica además el factor físico √(μ_wet/μ_dry) ≈ 0.89 sobre vLog;
+          // si es SATURADO_MOTOR (subida/recta en rampa con volante recto), solo limita la tracción longitudinal sin sobre-castigar el paso en mojado.
+          const wetPhysCap = (m.regInfo && m.regInfo.isChassisSat)
+            ? Math.min(m.vLog * m.regInfo.wetChassisFactor, m.vLog + deltaSet2)
+            : (m.vLog + deltaSet2 * 0.75);
           const maxAllowedV2 = m.isLossZone
-            ? Math.max(22.0, Math.round(Math.min(vOfWet, m.vLog + deltaSet2, seg.v1 - 1.5) * 10) / 10)
+            ? Math.max(22.0, Math.round(Math.min(vOfWet, wetPhysCap, seg.v1 - 1.5) * 10) / 10)
             : Math.round(Math.max(22.0, seg.v1 - 1.5) * 10) / 10;
           if (seg.v2 <= maxAllowedV2) continue;
 
@@ -2507,6 +2925,286 @@
             }
           }
         }
+      }
+
+      // 3b. MOTOR DE COMPROMISO MULTI-CONTROL (Funciona tanto con Log GPS como en modo Demo):
+      // Si el usuario seleccionó 2 o más controles consecutivos con déficit irrecuperable, divide fronteras si estaban fusionadas,
+      // aprovecha cualquier margen local remanente y adelanta el control pivote de entrada (-u*) para minimizar los puntos del grupo.
+      const activeCompCps = (stages[activeStageIdx] && Array.isArray(stages[activeStageIdx].compromiseCps))
+        ? stages[activeStageIdx].compromiseCps
+        : [];
+      if (activeCompCps.length >= 2 && userCheckpoints.length >= 2 && userOptSegments.length > 1) {
+        const compSet = new Set(activeCompCps);
+
+        const getBaseUnrecoveredLoss = (cpIdx) => {
+          const cp = userCheckpoints[cpIdx];
+          const cpPrev = cpIdx > 0 ? userCheckpoints[cpIdx - 1] : 0;
+          const hasRealT = userTelemetry.length > 0;
+          const delOf = hasRealT ? getInterpolatedDelay(cp, userTelemetry) : (DEMO_DELAYS[cp] !== undefined ? DEMO_DELAYS[cp] : 0.0);
+          const delPrev = cpPrev > 0 ? (hasRealT ? getInterpolatedDelay(cpPrev, userTelemetry) : (DEMO_DELAYS[cpPrev] !== undefined ? DEMO_DELAYS[cpPrev] : 0.0)) : 0.0;
+          const localLoss = delOf - Math.max(-0.5, delPrev);
+          if (localLoss <= 0.25) return 0.0;
+          const baseAdvPrev = getTheoreticalTime(cpPrev, userOfficialSegments, false) - getTheoreticalTime(cpPrev, userOptSegments, false);
+          const advEnd = (getTheoreticalTime(cp, userOfficialSegments, false) - getTheoreticalTime(cp, userOptSegments, false)) - baseAdvPrev;
+          let maxAdv = 0.0;
+          for (let d = cpPrev + 25; d < cp; d += 25) {
+            const adv = (getTheoreticalTime(d, userOfficialSegments, false) - getTheoreticalTime(d, userOptSegments, false)) - baseAdvPrev;
+            if (adv > maxAdv) maxAdv = adv;
+          }
+          const rBuf = Math.max(0.0, maxAdv - advEnd);
+          return Math.max(0.0, localLoss - rBuf);
+        };
+
+        // En modo P2 activo, calcular también el déficit acumulado por control (cumCarryBase)
+        const p2CarryBase = new Array(userCheckpoints.length).fill(0.0);
+        if (p2State && p2State.active) {
+          let cCarry = 0.0;
+          for (let k = 0; k < userCheckpoints.length; k++) {
+            const cp = userCheckpoints[k];
+            const cpPrev = k > 0 ? userCheckpoints[k - 1] : 0;
+            const hasRealT = userTelemetry.length > 0;
+            const delOf = hasRealT ? getInterpolatedDelay(cp, userTelemetry) : (DEMO_DELAYS[cp] !== undefined ? DEMO_DELAYS[cp] : 0.0);
+            const delPrev = cpPrev > 0 ? (hasRealT ? getInterpolatedDelay(cpPrev, userTelemetry) : (DEMO_DELAYS[cpPrev] !== undefined ? DEMO_DELAYS[cpPrev] : 0.0)) : 0.0;
+            const localLoss = delOf - Math.max(-0.5, delPrev);
+            const baseAdvPrev = getTheoreticalTime(cpPrev, userOfficialSegments, false) - getTheoreticalTime(cpPrev, userOptSegments, false);
+            const advEnd = (getTheoreticalTime(cp, userOfficialSegments, false) - getTheoreticalTime(cp, userOptSegments, false)) - baseAdvPrev;
+            let maxAdv = 0.0;
+            for (let d = cpPrev + 25; d < cp; d += 25) {
+              const adv = (getTheoreticalTime(d, userOfficialSegments, false) - getTheoreticalTime(d, userOptSegments, false)) - baseAdvPrev;
+              if (adv > maxAdv) maxAdv = adv;
+            }
+            const rBuf = Math.max(0.0, maxAdv - advEnd);
+            let recCap = 0.0;
+            if (cCarry > 0.05) {
+              let pD = 0;
+              for (const s of userOptSegments) {
+                const s0 = Math.max(pD, cpPrev), s1 = Math.min(s.d, cp);
+                if (s1 > s0 && s.v1 < vMaxStraight - 0.5) {
+                  recCap += Math.max(0, ((s1 - s0) / (s.v1 / 3.6)) - ((s1 - s0) / (vMaxStraight / 3.6))) * 0.85;
+                }
+                pD = s.d;
+              }
+            }
+            const netStep = localLoss > 0.25 ? Math.max(0.0, localLoss - rBuf) : Math.min(0.0, localLoss);
+            cCarry = Math.max(0.0, cCarry + netStep - (localLoss <= 0.25 ? (rBuf + recCap) : 0.0));
+            p2CarryBase[k] = cCarry;
+          }
+        }
+
+        const getEffectiveCpDeficit = (cpIdx) => {
+          return (p2State && p2State.active) ? p2CarryBase[cpIdx] : getBaseUnrecoveredLoss(cpIdx);
+        };
+
+        // Particionar en sub-clústeres físicos: si aparece un control franco (L === 0) DESPUÉS de controles con déficit (L > 0),
+        // ese control franco inicia un nuevo sub-clúster como pivote de entrada limpio (evita pegar 9 controles seguidos).
+        const clusters = [];
+        let curCluster = [];
+        let curHasDeficit = false;
+        for (let k = 0; k < userCheckpoints.length; k++) {
+          const cp = userCheckpoints[k];
+          if (compSet.has(cp)) {
+            const lVal = getEffectiveCpDeficit(k);
+            if (curCluster.length >= 2 && curHasDeficit && lVal <= 0.05) {
+              clusters.push(curCluster);
+              curCluster = [{ k, cp }];
+              curHasDeficit = false;
+            } else {
+              curCluster.push({ k, cp });
+              if (lVal > 0.05) curHasDeficit = true;
+            }
+          } else {
+            if (curCluster.length >= 2 && curHasDeficit) clusters.push(curCluster);
+            curCluster = [];
+            curHasDeficit = false;
+          }
+        }
+        if (curCluster.length >= 2 && curHasDeficit) clusters.push(curCluster);
+
+        // Asegurar que las fronteras de cada clúster existan como vértices en userOptSegments (si consolidateSegments las había fusionado)
+        // respetando siempre longitud mínima >= 125m (G4)
+        const ensureClusterNode = (dTarget) => {
+          if (dTarget <= 0 || dTarget >= totalDist) return;
+          if (userOptSegments.some(s => Math.abs(s.d - dTarget) < 15)) return;
+          let pD = 0;
+          for (let i = 0; i < userOptSegments.length; i++) {
+            const s = userOptSegments[i];
+            if (dTarget > pD + 125 && dTarget < s.d - 125) {
+              userOptSegments.splice(i, 0, { d: dTarget, v1: s.v1, v2: s.v2 });
+              return;
+            }
+            pD = s.d;
+          }
+        };
+
+        clusters.forEach(cluster => {
+          const firstItem = cluster[0];
+          const dPrev = firstItem.k > 0 ? userCheckpoints[firstItem.k - 1] : 0;
+          ensureClusterNode(dPrev);
+          cluster.forEach(item => ensureClusterNode(item.cp));
+        });
+
+        // Recalcular métricas de cada segmento actual de userOptSegments
+        const buildCompSegMetrics = () => userOptSegments.map((seg, idx) => {
+          const d1 = idx > 0 ? userOptSegments[idx - 1].d : 0;
+          const d2 = seg.d;
+          const distM = Math.max(1, d2 - d1);
+          const dtOf = Math.max(0.1, getTheoreticalTime(d2, userOfficialSegments, false) - getTheoreticalTime(d1, userOfficialSegments, false));
+          const vOf = (distM / dtOf) * 3.6;
+          const hasRealT = userTelemetry.length > 0;
+          const dDel = hasRealT
+            ? getCleanPhysicalDelayDelta(d1, d2, userTelemetry, userOfficialSegments)
+            : 0.0;
+          const dtLog = Math.max(0.2, dtOf + dDel);
+          const vLog = hasRealT ? ((distM / dtLog) * 3.6) : vOf;
+          let highSinMeters = 0;
+          for (let m = d1 + 25; m < d2 - 25; m += 50) {
+            if (getAdversarialSinuosity(m, userTelemetry, userOfficialSegments) >= 70) highSinMeters += 50;
+          }
+          const isLossZone = (dDel > 0.25 && vLog < vOf - 0.5) || (highSinMeters >= 150 && seg.v1 > Math.max(65.0, vLog + 1.5));
+          return { d1, d2, distM, dtOf, vOf, dDel, vLog, highSinMeters, isLossZone };
+        });
+
+        clusters.forEach(cluster => {
+          const cMetrics = buildCompSegMetrics();
+          const losses = cluster.map(item => getEffectiveCpDeficit(item.k));
+          const maxInteriorLoss = Math.max(...losses.slice(1));
+          if (maxInteriorLoss <= 0.05) return;
+
+          const firstItem = cluster[0];
+          const lastItem = cluster[cluster.length - 1];
+          const dPrev = firstItem.k > 0 ? userCheckpoints[firstItem.k - 1] : 0;
+          const cpEntry = firstItem.cp;
+          const cpLastPrev = cluster[cluster.length - 2].cp;
+          const cpLast = lastItem.cp;
+
+          // Segmentos de pre-carga en [dPrev, cpEntry] (respetando G17: si termina en cpEntry y dist < 250m, tope vOf + 2.8)
+          const entryIdxs = [];
+          let capEntryDry = 0, capEntryWet = 0;
+          for (let i = 0; i < userOptSegments.length; i++) {
+            const m = cMetrics[i];
+            const s = userOptSegments[i];
+            if (m.d1 >= dPrev - 5 && m.d2 <= cpEntry + 5 && !m.isLossZone && m.highSinMeters < 100) {
+              const endsAtCp = Math.abs(m.d2 - cpEntry) <= 15 && m.distM < 250;
+              const vEntryComp = i > 0 ? userOptSegments[i - 1].v1 : m.vOf;
+              const vExitComp = i < userOptSegments.length - 1 ? userOptSegments[i + 1].v1 : m.vOf;
+              const kinCompMax = getSegmentKinematicMaxSpeed(m.d1, m.d2, vEntryComp, vExitComp, vMaxStraight, dyn, userTelemetry, userOfficialSegments);
+              const topDry = endsAtCp ? Math.min(kinCompMax, m.vOf + 2.8) : kinCompMax;
+              const dtOfW = Math.max(0.1, getTheoreticalTime(m.d2, userOfficialSegments, true) - getTheoreticalTime(m.d1, userOfficialSegments, true));
+              const vOfW = (m.distM / dtOfW) * 3.6;
+              const topWet = endsAtCp ? Math.min(vMaxWet, vOfW + 2.8, topDry - 1.5) : Math.min(vMaxWet, topDry - 1.5);
+              const cD = s.v1 < topDry - 0.2 ? ((m.distM / (s.v1 / 3.6)) - (m.distM / (topDry / 3.6))) : 0;
+              const cW = s.v2 < topWet - 0.2 ? ((m.distM / (s.v2 / 3.6)) - (m.distM / (topWet / 3.6))) : 0;
+              const cBoth = Math.min(cD, cW);
+              if (cBoth > 0.03) {
+                entryIdxs.push({ i, topDry, topWet, cap: cBoth });
+                capEntryDry += cBoth;
+                capEntryWet += cBoth;
+              }
+            }
+          }
+
+          // Segmentos de liberación en el último sub-bloque del clúster [cpLastPrev, cpLast]
+          // Se recorren desde el final hacia el principio (priorizando el tramo lento que desemboca en cpLast)
+          // para no reducir el pico intermedio de avance (maxAdvInBlock) del tramo de lanzamiento previo.
+          const releaseIdxs = [];
+          let capRelease = 0;
+          for (let i = userOptSegments.length - 1; i >= 0; i--) {
+            const m = cMetrics[i];
+            const s = userOptSegments[i];
+            if (m.d1 >= cpLastPrev - 5 && m.d2 <= cpLast + 5) {
+              const minV1 = Math.max(25.0, Math.min(s.v1 - 4.0, m.vLog - 2.5));
+              const minV2 = Math.max(20.0, minV1 - 5.0);
+              const rD = s.v1 > minV1 + 0.2 ? ((m.distM / (minV1 / 3.6)) - (m.distM / (s.v1 / 3.6))) : 0;
+              const rW = s.v2 > minV2 + 0.2 ? ((m.distM / (minV2 / 3.6)) - (m.distM / (s.v2 / 3.6))) : 0;
+              const rBoth = Math.min(rD, rW);
+              if (rBoth > 0.03) {
+                releaseIdxs.push({ i, minV1, minV2, cap: rBoth });
+                capRelease += rBoth;
+              }
+            }
+          }
+
+          const uMax = Math.min(capEntryDry, capEntryWet, capRelease, maxInteriorLoss, 2.20);
+          if (uMax <= 0.05) return;
+
+          // Resolver 1D convexo u* in [0, uMax] que minimiza suma teórica + real (sigma = 0.20s)
+          const evalCost = (u) => {
+            let cTheor = 0, cReal = 0;
+            for (let r = 0; r < losses.length; r++) {
+              const err = (r < losses.length - 1) ? (losses[r] - u) : Math.max(0.0, losses[r] - u);
+              cTheor += Math.abs(err);
+              cReal += Math.sqrt(err * err + 0.20 * 0.20);
+            }
+            return { cTheor, cReal, combined: cTheor + 0.35 * cReal };
+          };
+
+          const baseCost = evalCost(0);
+          let bestU = 0;
+          let bestCost = baseCost;
+          for (let u = 0.02; u <= uMax + 1e-6; u += 0.02) {
+            const c = evalCost(u);
+            if (c.combined < bestCost.combined - 0.01 && c.cTheor <= baseCost.cTheor + 0.01 && c.cReal < baseCost.cReal - 0.015) {
+              bestCost = c;
+              bestU = Math.round(u * 100) / 100;
+            }
+          }
+
+          if (bestU <= 0.04) return;
+
+          // Aplicar pre-carga -bestU en [dPrev, cpEntry] (Seco y Agua)
+          let remEntry1 = bestU, remEntry2 = bestU;
+          for (const item of entryIdxs) {
+            const s = userOptSegments[item.i];
+            const m = cMetrics[item.i];
+            if (remEntry1 > 0.01) {
+              const cDt1 = m.distM / (s.v1 / 3.6);
+              const minDt1 = m.distM / (item.topDry / 3.6);
+              const take1 = Math.min(remEntry1, Math.max(0, cDt1 - minDt1));
+              if (take1 > 0.01) {
+                s.v1 = Math.round(Math.min(item.topDry, (m.distM / (cDt1 - take1)) * 3.6) * 100) / 100;
+                remEntry1 -= (cDt1 - (m.distM / (s.v1 / 3.6)));
+              }
+            }
+            if (remEntry2 > 0.01) {
+              const cDt2 = m.distM / (s.v2 / 3.6);
+              const topW = Math.min(item.topWet, s.v1 - 1.2);
+              const minDt2 = m.distM / (topW / 3.6);
+              const take2 = Math.min(remEntry2, Math.max(0, cDt2 - minDt2));
+              if (take2 > 0.01) {
+                s.v2 = Math.round(Math.min(topW, (m.distM / (cDt2 - take2)) * 3.6) * 100) / 100;
+                remEntry2 -= (cDt2 - (m.distM / (s.v2 / 3.6)));
+              }
+            }
+          }
+
+          const appliedU1 = bestU - remEntry1;
+          const appliedU2 = bestU - remEntry2;
+
+          // Liberar +appliedU en [cpLastPrev, cpLast] para que cpLast (y el resto del tramo) cierre a 0.000s
+          let remRel1 = appliedU1, remRel2 = appliedU2;
+          for (const item of releaseIdxs) {
+            const s = userOptSegments[item.i];
+            const m = cMetrics[item.i];
+            if (remRel1 > 0.01) {
+              const cDt1 = m.distM / (s.v1 / 3.6);
+              const maxDt1 = m.distM / (item.minV1 / 3.6);
+              const give1 = Math.min(remRel1, Math.max(0, maxDt1 - cDt1));
+              if (give1 > 0.01) {
+                s.v1 = Math.round(Math.max(item.minV1, (m.distM / (cDt1 + give1)) * 3.6) * 100) / 100;
+                remRel1 -= ((m.distM / (s.v1 / 3.6)) - cDt1);
+              }
+            }
+            if (remRel2 > 0.01) {
+              const cDt2 = m.distM / (s.v2 / 3.6);
+              const maxDt2 = m.distM / (item.minV2 / 3.6);
+              const give2 = Math.min(remRel2, Math.max(0, maxDt2 - cDt2));
+              if (give2 > 0.01) {
+                s.v2 = Math.round(Math.min(s.v1 - 1.2, Math.max(item.minV2, (m.distM / (cDt2 + give2)) * 3.6)) * 100) / 100;
+                remRel2 -= ((m.distM / (s.v2 / 3.6)) - cDt2);
+              }
+            }
+          }
+        });
       }
 
       // Ajuste final milimétrico de cierre en Meta:
@@ -2588,10 +3286,36 @@
         userOptSegments[userOptSegments.length - 1].v2 = err2 <= 0.025 ? v2Round1 : Math.round(exactV2 * 100) / 100;
       }
 
+      mergeConsecutiveOptSegments(userOptSegments);
       stages[activeStageIdx].optSegments = [...userOptSegments];
       stages[activeStageIdx].traps = [...adversarialTraps];
 
       recalculateAuditAndRenderUI(totalDist, adversarialTraps, true);
+    }
+
+    /**
+     * Fusiona cambios consecutivos con medias idénticas (Seco v1 y Agua v2 a 2 decimales)
+     * en un único cambio acumulado hasta el PK final del bloque.
+     */
+    function mergeConsecutiveOptSegments(segments) {
+      if (!Array.isArray(segments) || segments.length <= 1) return false;
+      const merged = [];
+      for (const s of segments) {
+        const last = merged[merged.length - 1];
+        if (
+          last &&
+          Math.round(last.v1 * 100) === Math.round(s.v1 * 100) &&
+          Math.round(last.v2 * 100) === Math.round(s.v2 * 100)
+        ) {
+          last.d = s.d;
+        } else {
+          merged.push({ ...s });
+        }
+      }
+      if (merged.length === segments.length) return false;
+      segments.length = 0;
+      merged.forEach(s => segments.push(s));
+      return true;
     }
 
     function recalculateAuditAndRenderUI(totalDist, adversarialTrapsInput, showOptToast = false) {
@@ -2610,8 +3334,9 @@
       let cumCarryOpt = 0;
       let cumCarryWet = 0;
 
-      userCheckpoints.forEach((cp, cpIdx) => {
-        const cpPrev = cpIdx > 0 ? userCheckpoints[cpIdx - 1] : 0;
+      const validCheckpoints = totalDist > 0 ? userCheckpoints.filter(cp => cp > 0 && cp <= totalDist) : userCheckpoints;
+      validCheckpoints.forEach((cp, cpIdx) => {
+        const cpPrev = cpIdx > 0 ? validCheckpoints[cpIdx - 1] : 0;
         const tOf = getTheoreticalTime(cp, userOfficialSegments, false);
         const tOfWet = getTheoreticalTime(cp, userOfficialSegments, true);
         let hasRealTelem = userTelemetry.length > 0;
@@ -2624,7 +3349,7 @@
         const schedOffset = getTheoreticalTime(cp, userOptSegments, false) - tOf;
         const schedOffsetWet = getTheoreticalTime(cp, userOptSegments, true) - tOfWet;
 
-        // Medir el adelanto físico transitorio REAL construido por userOptSegments entre cpPrev y cp (sin doble contar schedOffset)
+        // Medir el adelanto físico transitorio REAL construido por userOptSegments entre cpPrev y cp (incluyendo alivio de compromiso cuando advEnd < 0)
         const baseAdvPrev = getTheoreticalTime(cpPrev, userOfficialSegments, false) - getTheoreticalTime(cpPrev, userOptSegments, false);
         const advEnd = (getTheoreticalTime(cp, userOfficialSegments, false) - getTheoreticalTime(cp, userOptSegments, false)) - baseAdvPrev;
         let maxAdvInBlock = 0.0;
@@ -2632,7 +3357,8 @@
           const adv = (getTheoreticalTime(d, userOfficialSegments, false) - getTheoreticalTime(d, userOptSegments, false)) - baseAdvPrev;
           if (adv > maxAdvInBlock) maxAdvInBlock = adv;
         }
-        const realBuffer = Math.max(0.0, maxAdvInBlock - Math.max(0.0, advEnd));
+        const realBuffer = Math.max(0.0, maxAdvInBlock - advEnd);
+        const isCompromiseCp = stages[activeStageIdx] && Array.isArray(stages[activeStageIdx].compromiseCps) && stages[activeStageIdx].compromiseCps.includes(cp);
 
         // Pérdida incremental real en este tramo [cpPrev -> cp]
         const localLoss = delOf - Math.max(-0.5, delPrev);
@@ -2664,11 +3390,16 @@
           }
           const netStep = localLoss > 0.25 ? Math.max(0.0, localLoss - realBuffer) : Math.min(0.0, localLoss);
           cumCarryOpt = Math.max(0.0, cumCarryOpt + netStep - (localLoss <= 0.25 ? (realBuffer + blockRecoveryCap) : 0.0));
-          delOpt = Math.round((schedOffset + cumCarryOpt) * 100) / 100;
+          const compRelief = (isCompromiseCp && advEnd < -0.05 && schedOffset >= -0.05) ? Math.max(0.0, -advEnd) : 0.0;
+          delOpt = Math.round((schedOffset + Math.max(0.0, cumCarryOpt - compRelief)) * 100) / 100;
           const wetStep = localLoss > 0.25 ? Math.max(0.0, localLoss - realBuffer * 0.85) : Math.min(0.0, localLoss);
           cumCarryWet = Math.max(0.0, cumCarryWet + wetStep - (localLoss <= 0.25 ? (realBuffer * 0.85 + blockRecoveryWet) : 0.0));
-          totPtsWetTheor += Math.abs(schedOffsetWet + cumCarryWet);
-          if (cumCarryOpt > 0.25) {
+          totPtsWetTheor += Math.abs(schedOffsetWet + Math.max(0.0, cumCarryWet - compRelief * 0.85));
+          if (isCompromiseCp && (schedOffset < -0.05 || advEnd < -0.05)) {
+            tactic = (localLoss <= 0.25 && cumCarryOpt <= 0.25 && schedOffset < -0.05)
+              ? `🟣 Compromiso Entrada (${delOpt.toFixed(2)}s)`
+              : `🟣 Compromiso P2 (${delOpt >= 0 ? '+' : ''}${delOpt.toFixed(2)}s)`;
+          } else if (cumCarryOpt > 0.25) {
             tactic = `🟡 Déficit P2 (+${cumCarryOpt.toFixed(2)}s)`;
           } else if (trapInfo) {
             tactic = trapInfo.isCoupled ? `🟢 Acoplado (+${realBuffer.toFixed(1)}s)` : `🟢 Neutralizado (+${realBuffer.toFixed(1)}s)`;
@@ -2679,7 +3410,9 @@
           if (localLoss > 0.25) {
             const unrecovered = Math.max(0.0, localLoss - realBuffer);
             delOpt = Math.round((schedOffset + unrecovered) * 100) / 100;
-            if (trapInfo) {
+            if (isCompromiseCp && (schedOffset < -0.05 || advEnd < -0.05)) {
+              tactic = `🟣 Compromiso (${delOpt >= 0 ? '+' : ''}${delOpt.toFixed(2)}s)`;
+            } else if (trapInfo) {
               tactic = unrecovered > 0.25
                 ? `🟡 Mitigación (${delOpt >= 0 ? '+' : ''}${delOpt.toFixed(2)}s residual)`
                 : (trapInfo.isCoupled ? `🟢 Acoplado (+${realBuffer.toFixed(1)}s)` : `🟢 Neutralizado (+${realBuffer.toFixed(1)}s)`);
@@ -2688,7 +3421,11 @@
             }
           } else {
             delOpt = Math.round(schedOffset * 100) / 100;
-            tactic = trapInfo ? `🟢 Neutralizado (+${realBuffer.toFixed(1)}s)` : (localLoss < -0.5 ? "🟢 Recuperación" : "🟢 Control Franco");
+            if (isCompromiseCp && schedOffset < -0.05) {
+              tactic = `🟣 Compromiso Entrada (${schedOffset.toFixed(2)}s)`;
+            } else {
+              tactic = trapInfo ? `🟢 Neutralizado (+${realBuffer.toFixed(1)}s)` : (localLoss < -0.5 ? "🟢 Recuperación" : "🟢 Control Franco");
+            }
           }
 
           const unrecWet = localLoss > 0.25 ? Math.max(0.0, localLoss - realBuffer * 0.85) : 0.0;
@@ -2739,21 +3476,57 @@
         showToast(`⚡ Perfil Táctico Consolidado: ${userOptSegments.length} tramos (Cierre 0.000s) | Pronóstico: ${totPtsReal.toFixed(1)} pts (-${totalSavedReal.toFixed(1)} pts)`, "success");
       }
     }
-    function renderUniversalTable(rows, totPtsOf, totPtsTheor, totPtsReal) {
+    function renderUniversalTable(rows, totPtsOf = 0, totPtsTheor = 0, totPtsReal = 0) {
       const tbody = document.getElementById('table-body');
       tbody.innerHTML = '';
 
+      const compList = (stages[activeStageIdx] && Array.isArray(stages[activeStageIdx].compromiseCps))
+        ? stages[activeStageIdx].compromiseCps
+        : [];
+      const compBadge = document.getElementById('badge-compromise-status');
+      if (compBadge) {
+        compBadge.textContent = `${compList.length} PC${compList.length === 1 ? '' : 's'} en compromiso`;
+        compBadge.className = compList.length >= 2
+          ? "text-[10px] font-mono font-bold text-purple-300 bg-purple-950/70 px-2 py-1 rounded border border-purple-500/40"
+          : "text-[10px] font-mono font-bold text-slate-400 bg-carbon-950 px-2 py-1 rounded border border-carbon-800";
+      }
+
+      document.getElementById('stat-pts-before').textContent = `${(totPtsOf || 0).toFixed(1)} pts`;
+      document.getElementById('stat-sec-before').textContent = `${(totPtsOf || 0).toFixed(2)} s desfase`;
+
+      const elTheor = document.getElementById('stat-pts-theor');
+      if (elTheor) elTheor.textContent = `${(totPtsTheor || 0).toFixed(1)} pts`;
+
+      document.getElementById('stat-pts-after').textContent = `${(totPtsReal || 0).toFixed(1)} pts`;
+      document.getElementById('stat-sec-after').textContent = `Carrera (σ=0.20s)`;
+
+      const net = (totPtsOf || 0) - (totPtsReal || 0);
+      const pct = (totPtsOf || 0) > 0 ? (net / totPtsOf) * 100 : 0;
+      const savingsText = net >= 0
+        ? `-${net.toFixed(1)} pts (-${pct.toFixed(1)}%)`
+        : `+${Math.abs(net).toFixed(1)} pts (sin log)`;
+      document.getElementById('stat-savings').textContent = savingsText;
+
+      const mobPts = document.getElementById('mobile-stat-pts');
+      if (mobPts) mobPts.textContent = `${(totPtsReal || 0).toFixed(1)} pts`;
+      const mobSav = document.getElementById('mobile-stat-savings');
+      if (mobSav) mobSav.textContent = `(-${pct.toFixed(0)}%)`;
+
       if (rows.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="9" class="py-8 text-center text-slate-500">No hay controles definidos para este tramo.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="10" class="py-8 text-center text-slate-500">No hay controles definidos para este tramo.</td></tr>`;
         return;
       }
 
       rows.forEach((r, idx) => {
+        const isCompChecked = compList.includes(r.cp);
         const tr = document.createElement('tr');
-        tr.className = "hover:bg-carbon-800/80 cursor-pointer transition active:bg-carbon-700/80";
+        tr.className = isCompChecked
+          ? "bg-purple-950/25 hover:bg-purple-900/30 cursor-pointer transition"
+          : "hover:bg-carbon-800/80 cursor-pointer transition active:bg-carbon-700/80";
         tr.onclick = () => jumpToUniversalVideo(r.cp, r.tOf);
 
         const tacticalBadge = r.tactic ? (
+          r.tactic.includes('Compromiso') ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-purple-950/90 text-purple-200 border border-purple-500/50 text-[10px] font-bold"><span class="w-1.5 h-1.5 rounded-full bg-purple-400"></span>${r.tactic}</span>` :
           r.tactic.includes('Mitigación') ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-amber-950/80 text-amber-300 border border-amber-600/50 text-[10px] font-bold"><span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>${r.tactic}</span>` :
           r.tactic.includes('Acoplado') ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-cyan-950/80 text-cyan-300 border border-cyan-600/50 text-[10px] font-bold"><span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>${r.tactic}</span>` :
           r.tactic.includes('Neutralizado') ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-emerald-950/80 text-emerald-300 border border-emerald-600/50 text-[10px] font-bold"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>${r.tactic}</span>` :
@@ -2761,40 +3534,29 @@
         ) : `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-carbon-800 text-slate-300 text-[10px]">🟢 Control Franco</span>`;
 
         tr.innerHTML = `
-          <td class="py-2.5 px-3 text-slate-500">${idx + 1}</td>
+          <td class="py-2.5 px-2 text-center" onclick="event.stopPropagation()">
+            <input type="checkbox" data-cp="${r.cp}" ${isCompChecked ? 'checked' : ''} class="chk-cp-compromise w-3.5 h-3.5 accent-purple-500 rounded cursor-pointer" title="Incluir PK ${r.cp} en Compromiso Multi-Control">
+          </td>
+          <td class="py-2.5 px-2 text-slate-500">${idx + 1}</td>
           <td class="py-2.5 px-3 font-bold text-white">${r.cp.toLocaleString('es-ES')}</td>
           <td class="py-2.5 px-3 text-slate-400">${formatTime(r.tOf)}</td>
           <td class="py-2.5 px-3 ${r.delOf > 0 ? 'text-rose-400' : (r.delOf < 0 ? 'text-cyan-400' : 'text-slate-500')}">${r.hasTelem || r.delOf !== 0 ? (r.delOf > 0 ? '+' : '') + r.delOf.toFixed(2) + ' s' : 'Sin log GPS'}</td>
           <td class="py-2.5 px-3 font-bold text-rose-400">${r.ptsOf.toFixed(2)}</td>
-          <td class="py-2.5 px-3 font-bold ${r.delOpt > 0 ? 'text-amber-400' : 'text-emerald-400'}">${r.delOpt > 0 ? '+' : ''}${r.delOpt.toFixed(2)} s</td>
-          <td class="py-2.5 px-3 font-black ${r.delOpt > 0 ? 'text-amber-400' : 'text-emerald-400'}">${r.ptsOpt.toFixed(2)}</td>
+          <td class="py-2.5 px-3 font-bold ${r.delOpt > 0.05 ? 'text-amber-400' : (r.delOpt < -0.05 ? 'text-purple-300' : 'text-emerald-400')}">${r.delOpt > 0 ? '+' : ''}${r.delOpt.toFixed(2)} s</td>
+          <td class="py-2.5 px-3 font-black ${r.delOpt > 0.05 ? 'text-amber-400' : (r.delOpt < -0.05 ? 'text-purple-300' : 'text-emerald-400')}">${r.ptsOpt.toFixed(2)}</td>
           <td class="py-2.5 px-3">${tacticalBadge}</td>
           <td class="py-2.5 px-3 font-bold ${r.savings > 0 ? 'text-emerald-400' : 'text-slate-400'}">${r.savings > 0 ? '-' : ''}${Math.abs(r.savings).toFixed(2)}</td>
         `;
         tbody.appendChild(tr);
       });
 
-      document.getElementById('stat-pts-before').textContent = `${totPtsOf.toFixed(1)} pts`;
-      document.getElementById('stat-sec-before').textContent = `${totPtsOf.toFixed(2)} s desfase`;
-
-      const elTheor = document.getElementById('stat-pts-theor');
-      if (elTheor) elTheor.textContent = `${totPtsTheor.toFixed(1)} pts`;
-
-      document.getElementById('stat-pts-after').textContent = `${totPtsReal.toFixed(1)} pts`;
-      document.getElementById('stat-sec-after').textContent = `Carrera (σ=0.20s)`;
-      
-      const net = totPtsOf - totPtsReal;
-      const pct = totPtsOf > 0 ? (net / totPtsOf) * 100 : 0;
-      const savingsText = net >= 0
-        ? `-${net.toFixed(1)} pts (-${pct.toFixed(1)}%)`
-        : `+${Math.abs(net).toFixed(1)} pts (sin log)`;
-      document.getElementById('stat-savings').textContent = savingsText;
-
-      // Update mobile bottom bar stats
-      const mobPts = document.getElementById('mobile-stat-pts');
-      if (mobPts) mobPts.textContent = `${totPtsReal.toFixed(1)} pts`;
-      const mobSav = document.getElementById('mobile-stat-savings');
-      if (mobSav) mobSav.textContent = `(-${pct.toFixed(0)}%)`;
+      const chkBoxes = tbody.querySelectorAll ? tbody.querySelectorAll('.chk-cp-compromise') : [];
+      chkBoxes.forEach(chk => {
+        chk.addEventListener('change', (e) => {
+          const cpVal = parseInt(e.target.getAttribute('data-cp'), 10);
+          toggleCompromiseCp(cpVal, e.target.checked);
+        });
+      });
     }
     // Render Adversarial Sinuosity & Ambush Radar Canvas
     function renderAdversarialRadar(totalDist, results, traps) {
@@ -2853,7 +3615,27 @@
       // Draw Checkpoints tactical overlays on radar
       resultsList.forEach(r => {
         const x = (r.cp / totalDist) * w;
-        if (r.isTrap) {
+        const isComp = r.tactic && r.tactic.includes('Compromiso');
+        if (isComp) {
+          // Compromise Checkpoint: Purple Target
+          ctx.fillStyle = '#a855f7';
+          ctx.beginPath();
+          ctx.arc(x, h / 2, 5, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.strokeStyle = '#f3e8ff';
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.arc(x, h / 2, 3, 0, Math.PI * 2);
+          ctx.stroke();
+
+          ctx.strokeStyle = '#a855f7';
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(x, 0);
+          ctx.lineTo(x, h);
+          ctx.stroke();
+        } else if (r.isTrap) {
           // Trap Checkpoint: Pulsating / Bullseye Target
           ctx.fillStyle = '#f43f5e';
           ctx.beginPath();
@@ -3143,12 +3925,13 @@
       userCheckpoints.forEach(cp => {
         const pt = getXYAtDist(cp);
         const rInfo = resList.find(r => r.cp === cp);
+        const isComp = rInfo && rInfo.tactic && rInfo.tactic.includes('Compromiso');
         const isTrap = rInfo && rInfo.isTrap;
-        ctx.fillStyle = isTrap ? '#f43f5e' : '#10b981';
+        ctx.fillStyle = isComp ? '#a855f7' : (isTrap ? '#f43f5e' : '#10b981');
         ctx.beginPath();
-        ctx.arc(pt.x, pt.y, isTrap ? 4.5 : 3.2, 0, Math.PI * 2);
+        ctx.arc(pt.x, pt.y, (isComp || isTrap) ? 4.8 : 3.2, 0, Math.PI * 2);
         ctx.fill();
-        ctx.strokeStyle = '#0f172a';
+        ctx.strokeStyle = isComp ? '#f3e8ff' : '#0f172a';
         ctx.lineWidth = 1.2;
         ctx.stroke();
       });
@@ -3179,7 +3962,14 @@
       if (!tbody) return;
       tbody.innerHTML = '';
 
-      if (badge) badge.textContent = `${userOptSegments.length} cambios | Meta 0,000 s`;
+      if (mergeConsecutiveOptSegments(userOptSegments) && stages[activeStageIdx]) {
+        stages[activeStageIdx].optSegments = [...userOptSegments];
+      }
+
+      const metaDiffDry = (totalDist && userOfficialSegments.length && userOptSegments.length)
+        ? (getTheoreticalTime(totalDist, userOptSegments, false) - getTheoreticalTime(totalDist, userOfficialSegments, false))
+        : 0.0;
+      if (badge) badge.textContent = `${userOptSegments.length} cambios | Meta ${metaDiffDry >= 0 ? '+' : ''}${metaDiffDry.toFixed(3).replace('.', ',')} s`;
 
       if (userOptSegments.length === 0) {
         tbody.innerHTML = `<tr><td colspan="7" class="py-6 text-center text-slate-500">No hay tramos optimizados.</td></tr>`;
@@ -3187,6 +3977,7 @@
       }
 
       let prevD = 0;
+      const dynForEditor = (stages[activeStageIdx] && stages[activeStageIdx].dynamics) || { ax: 0.22, ax_ms2: 2.16, mu: 0.46 };
       userOptSegments.forEach((seg, idx) => {
         const d1 = prevD;
         const d2 = seg.d;
@@ -3194,13 +3985,28 @@
         const dtOf = Math.max(0.1, getTheoreticalTime(d2, userOfficialSegments, false) - getTheoreticalTime(d1, userOfficialSegments, false));
         const vOf = (dist / dtOf) * 3.6;
         const advEnd = getTheoreticalTime(d2, userOfficialSegments, false) - getTheoreticalTime(d2, userOptSegments, false);
-        const hasCp = userCheckpoints.includes(d2);
+        const hasCp = userCheckpoints.some(cp => Math.abs(cp - d2) <= 15);
+        const regObj = (userTelemetry && userTelemetry.length > 20)
+          ? analyzeSegmentPhysicalRegime(d1, d2, dynForEditor, userTelemetry, userOfficialSegments)
+          : null;
+        let regBadge = '';
+        if (regObj) {
+          if (regObj.regime === 'SATURADO_CHASIS') {
+            regBadge = `<span class="ml-1 px-1.5 py-0.5 text-[9px] rounded bg-rose-950/90 text-rose-300 border border-rose-500/40" title="Saturación por Chasis/Curva (Kamm ${(regObj.uKammAvg * 100).toFixed(0)}%, Rmin ${regObj.minRadiusM}m)">🛑 Curva</span>`;
+          } else if (regObj.regime === 'SATURADO_MOTOR') {
+            regBadge = `<span class="ml-1 px-1.5 py-0.5 text-[9px] rounded bg-amber-950/90 text-amber-300 border border-amber-500/40" title="Saturación por Motor/Pendiente en subida o salida (Vreal ${regObj.vCleanLogKmh.toFixed(1)} km/h)">⛰️ Motor</span>`;
+          } else if (regObj.regime === 'DESAHOGADO_ATAQUE') {
+            regBadge = `<span class="ml-1 px-1.5 py-0.5 text-[9px] rounded bg-emerald-950/90 text-emerald-300 border border-emerald-500/40" title="Zona Desahogada en Ataque (Kamm ${(regObj.uKammAvg * 100).toFixed(0)}%)">🚀 Desahogo</span>`;
+          } else {
+            regBadge = `<span class="ml-1 px-1.5 py-0.5 text-[9px] rounded bg-carbon-850 text-slate-300 border border-carbon-700" title="Zona Desahogada Regulando a 0,00 s (Reserva Kamm ${Math.max(0, (1 - regObj.uKammAvg) * 100).toFixed(0)}%)">🟢 Regulado</span>`;
+          }
+        }
 
         const tr = document.createElement('tr');
         tr.className = "hover:bg-carbon-800/70 transition";
         tr.innerHTML = `
           <td class="py-1.5 px-3 text-slate-400">${idx + 1}</td>
-          <td class="py-1.5 px-3 font-bold text-white">${d1.toLocaleString('es-ES')} → ${d2.toLocaleString('es-ES')} m ${hasCp ? '<span class="ml-1 px-1.5 py-0.5 text-[9px] rounded bg-cyan-950 text-cyan-300 border border-cyan-500/30">CP</span>' : ''}</td>
+          <td class="py-1.5 px-3 font-bold text-white">${d1.toLocaleString('es-ES')} → ${d2.toLocaleString('es-ES')} m ${hasCp ? '<span class="ml-1 px-1.5 py-0.5 text-[9px] rounded bg-cyan-950 text-cyan-300 border border-cyan-500/30">CP</span>' : ''}${regBadge}</td>
           <td class="py-1.5 px-3 text-slate-300">${dist} m</td>
           <td class="py-1.5 px-3 text-slate-400">${vOf.toFixed(2)}</td>
           <td class="py-1.5 px-3">
@@ -3234,6 +4040,7 @@
       const vMaxStraight = parseInt(document.getElementById('rng-vmax')?.value) || 90;
       const deltaSet2 = parseFloat(document.getElementById('rng-set2')?.value) || -5.0;
       const vMaxWet = Math.max(40, vMaxStraight + deltaSet2);
+      const dyn = (stages[activeStageIdx] && stages[activeStageIdx].dynamics) || detectVehicleDynamics(userTelemetry);
 
       const seg = userOptSegments[segIdx];
       const d1 = segIdx > 0 ? userOptSegments[segIdx - 1].d : 0;
@@ -3242,62 +4049,97 @@
 
       const isWet = field === 'v2';
       const maxCap = isWet ? Math.min(vMaxWet, seg.v1 - 1.0) : vMaxStraight;
-      const newV = Math.round(Math.max(20.0, Math.min(135.0, rawVal)) * 100) / 100;
+      const newV = Math.round(Math.max(20.0, Math.min(maxCap, rawVal)) * 100) / 100;
       const oldV = isWet ? seg.v2 : seg.v1;
       if (Math.abs(newV - oldV) < 0.01) return;
 
       const oldDt = dist / (oldV / 3.6);
       const newDt = dist / (newV / 3.6);
       let deltaDt = newDt - oldDt; // >0 means segment became slower, so neighbor must speed up (-deltaDt)
+      let deltaDtWetFromDry = 0;
 
       if (isWet) {
-        seg.v2 = Math.min(newV, Math.round(Math.max(20.0, seg.v1 - 1.0) * 100) / 100);
+        seg.v2 = newV;
       } else {
         seg.v1 = newV;
         if (seg.v2 > seg.v1 - 1.0) {
+          const oldDt2 = dist / (seg.v2 / 3.6);
           seg.v2 = Math.round(Math.max(20.0, seg.v1 - 1.0) * 100) / 100;
+          deltaDtWetFromDry = (dist / (seg.v2 / 3.6)) - oldDt2;
         }
       }
 
-      // Find neighbor segments (pass 0: same CP block without interior CP; pass 1: no CP on boundary between j and segIdx)
+      // Causal ordering: if segment became slower (deltaDt > 0), prioritize earlier segments (j < segIdx) first to avoid time debt (G16)
       const cands = [];
       for (let step = 1; step < userOptSegments.length; step++) {
-        if (segIdx - step >= 0) cands.push(segIdx - step);
-        if (segIdx + step < userOptSegments.length) cands.push(segIdx + step);
+        if (deltaDt > 0) {
+          if (segIdx - step >= 0) cands.push(segIdx - step);
+          if (segIdx + step < userOptSegments.length) cands.push(segIdx + step);
+        } else {
+          if (segIdx + step < userOptSegments.length) cands.push(segIdx + step);
+          if (segIdx - step >= 0) cands.push(segIdx - step);
+        }
       }
-      for (let pass = 0; pass < 2 && Math.abs(deltaDt) > 0.01; pass++) {
-        for (const j of cands) {
-          if (Math.abs(deltaDt) <= 0.01) break;
-          const jStart = j > 0 ? userOptSegments[j - 1].d : 0;
-          const jEnd = userOptSegments[j].d;
-          const dMin = Math.min(jStart, d1), dMax = Math.max(jEnd, d2);
-          const bMin = Math.min(jEnd, d2), bMax = Math.max(jStart, d1);
-          const crossesCp = pass === 0
-            ? userCheckpoints.some(cp => cp > dMin + 15 && cp < dMax - 15)
-            : userCheckpoints.some(cp => cp >= bMin - 15 && cp <= bMax + 15);
-          if (crossesCp) continue;
-          const jDist = Math.max(1, jEnd - jStart);
-          const sj = userOptSegments[j];
-          const curJV = isWet ? sj.v2 : sj.v1;
-          const curJDt = jDist / (curJV / 3.6);
-          const jTopV = isWet ? Math.min(vMaxWet, sj.v1 - 1.0) : vMaxStraight;
-          const minJDt = jDist / (Math.max(25.0, jTopV) / 3.6);
-          const maxJDt = jDist / (25.0 / 3.6);
-          const targetJDt = Math.max(minJDt, Math.min(maxJDt, curJDt - deltaDt));
-          if (Math.abs(targetJDt - curJDt) > 0.01) {
-            const updV = Math.round(((jDist / targetJDt) * 3.6) * 100) / 100;
-            if (isWet) {
-              sj.v2 = Math.min(updV, Math.round(Math.max(20.0, sj.v1 - 1.0) * 100) / 100);
-              deltaDt -= (curJDt - (jDist / (sj.v2 / 3.6)));
-            } else {
-              sj.v1 = updV;
-              if (sj.v2 > sj.v1 - 1.0) sj.v2 = Math.round(Math.max(20.0, sj.v1 - 1.0) * 100) / 100;
-              deltaDt -= (curJDt - (jDist / (sj.v1 / 3.6)));
+
+      const rebalanceField = (remDelta, wetFlag) => {
+        let rem = remDelta;
+        // Pass 0: same CP block; Pass 1: no CP on boundary; Pass 2: emergency Meta-closure fallback across nearest neighbor
+        for (let pass = 0; pass < 3 && Math.abs(rem) > 0.01; pass++) {
+          for (const j of cands) {
+            if (Math.abs(rem) <= 0.01) break;
+            const jStart = j > 0 ? userOptSegments[j - 1].d : 0;
+            const jEnd = userOptSegments[j].d;
+            const dMin = Math.min(jStart, d1), dMax = Math.max(jEnd, d2);
+            const bMin = Math.min(jEnd, d2), bMax = Math.max(jStart, d1);
+            const crossesCp = pass === 0
+              ? userCheckpoints.some(cp => cp > dMin + 15 && cp < dMax - 15)
+              : (pass === 1 ? userCheckpoints.some(cp => cp >= bMin - 15 && cp <= bMax + 15) : false);
+            if (crossesCp) continue;
+            const jDist = Math.max(1, jEnd - jStart);
+            const sj = userOptSegments[j];
+            const curJV = wetFlag ? sj.v2 : sj.v1;
+            const curJDt = jDist / (curJV / 3.6);
+            const jEndsAtCpShort = userCheckpoints.some(cp => Math.abs(cp - jEnd) <= 15) && jDist < 250;
+            const jDtOf = Math.max(0.1, getTheoreticalTime(jEnd, userOfficialSegments, wetFlag) - getTheoreticalTime(jStart, userOfficialSegments, wetFlag));
+            const jVOf = (jDist / jDtOf) * 3.6;
+            const jVEntry = j > 0 ? userOptSegments[j - 1].v1 : jVOf;
+            const jVExit = j < userOptSegments.length - 1 ? Math.min(userOptSegments[j + 1].v1, jVOf) : jVOf;
+            const jKinDry = getSegmentKinematicMaxSpeed(jStart, jEnd, jVEntry, jVExit, vMaxStraight, dyn, userTelemetry, userOfficialSegments);
+            const jCapDry = pass < 2 ? Math.max(sj.v1, jKinDry) : vMaxStraight;
+            const jCapWet = pass < 2
+              ? Math.min(vMaxWet, sj.v1 - 1.0, Math.max(sj.v2, jKinDry + deltaSet2))
+              : Math.min(vMaxWet, sj.v1 - 1.0);
+            const jTopBase = wetFlag ? jCapWet : jCapDry;
+            const jTopV = jEndsAtCpShort ? Math.min(jTopBase, jVOf + 2.8) : jTopBase;
+            const minJDt = jDist / (Math.max(25.0, jTopV) / 3.6);
+            const maxJDt = jDist / (25.0 / 3.6);
+            const targetJDt = Math.max(minJDt, Math.min(maxJDt, curJDt - rem));
+            if (Math.abs(targetJDt - curJDt) > 0.01) {
+              const updV = Math.round(((jDist / targetJDt) * 3.6) * 100) / 100;
+              if (wetFlag) {
+                sj.v2 = Math.min(updV, Math.round(Math.max(20.0, sj.v1 - 1.0) * 100) / 100);
+                rem -= (curJDt - (jDist / (sj.v2 / 3.6)));
+              } else {
+                const oldJWet = sj.v2;
+                sj.v1 = updV;
+                if (sj.v2 > sj.v1 - 1.0) {
+                  const prevWdt = jDist / (oldJWet / 3.6);
+                  sj.v2 = Math.round(Math.max(20.0, sj.v1 - 1.0) * 100) / 100;
+                  deltaDtWetFromDry += ((jDist / (sj.v2 / 3.6)) - prevWdt);
+                }
+                rem -= (curJDt - (jDist / (sj.v1 / 3.6)));
+              }
             }
           }
         }
+      };
+
+      rebalanceField(deltaDt, isWet);
+      if (!isWet && Math.abs(deltaDtWetFromDry) > 0.01) {
+        rebalanceField(deltaDtWetFromDry, true);
       }
 
+      stages[activeStageIdx].hasManualEdits = true;
       stages[activeStageIdx].optSegments = [...userOptSegments];
       recalculateAuditAndRenderUI(totalDist);
       showToast(`✏️ Tramo #${segIdx + 1} ajustado a ${(isWet ? seg.v2 : seg.v1).toFixed(2)} km/h (Controles re-balanceados)`, 'info');
@@ -3318,6 +4160,10 @@
           officialSegments: s.officialSegments,
           baseOfficialSegments: s.baseOfficialSegments || null,
           telemetry: s.telemetry || [],
+          p1Changes: (s.telemetry && Array.isArray(s.telemetry.p1Changes)) ? s.telemetry.p1Changes : [],
+          gEvents: (s.telemetry && Array.isArray(s.telemetry.gEvents)) ? s.telemetry.gEvents : [],
+          totalGpsJumpM: (s.telemetry && typeof s.telemetry.totalGpsJumpM === 'number') ? s.telemetry.totalGpsJumpM : 0,
+          dynamics: s.dynamics || null,
           checkpoints: s.checkpoints || [],
           checkpointsText: s.checkpointsText || '',
           videoUrl: s.videoUrl || '',
@@ -3326,8 +4172,13 @@
           buffer: s.buffer || 2.5,
           set2: s.set2 || -5.0,
           vMax: s.vMax || 90,
+          bufferMode: s.bufferMode || 'exact',
           adversarial: s.adversarial !== undefined ? s.adversarial : true,
           p2Dv: s.p2Dv || 0,
+          compromiseCps: Array.isArray(s.compromiseCps) ? s.compromiseCps : [],
+          hasManualEdits: !!s.hasManualEdits,
+          optSegments: Array.isArray(s.optSegments) ? s.optSegments : [],
+          traps: Array.isArray(s.traps) ? s.traps : [],
           badgeZr: s.badgeZr || '16 tramos',
           badgeLog: s.badgeLog || 'Demo',
           badgePks: s.badgePks || '27 controles'
@@ -3351,30 +4202,42 @@
       try {
         const data = JSON.parse(jsonStr);
         if (!data || !Array.isArray(data.stages) || data.stages.length === 0) return false;
-        stages = data.stages.map((s, idx) => ({
-          id: s.id || (idx + 1),
-          name: s.name || `Tramo ${idx + 1}`,
-          officialSegments: Array.isArray(s.officialSegments) ? s.officialSegments : [...DEMO_OFFICIAL],
-          baseOfficialSegments: Array.isArray(s.baseOfficialSegments) ? s.baseOfficialSegments : null,
-          telemetry: Array.isArray(s.telemetry) ? s.telemetry : [],
-          checkpoints: Array.isArray(s.checkpoints) ? s.checkpoints : [...DEMO_CHECKPOINTS],
-          checkpointsText: s.checkpointsText || '',
-          videoUrl: s.videoUrl || 'https://youtu.be/d1Twwh0GhuA',
-          videoOffset: s.videoOffset !== undefined ? s.videoOffset : 48,
-          localVideoUrl: null,
-          localVideoName: null,
-          margin: s.margin || 180,
-          buffer: s.buffer || 2.5,
-          set2: s.set2 || -5.0,
-          vMax: s.vMax || 90,
-          adversarial: s.adversarial !== undefined ? s.adversarial : true,
-          p2Dv: s.p2Dv || 0,
-          optSegments: [],
-          results: [],
-          badgeZr: s.badgeZr || '16 tramos',
-          badgeLog: s.badgeLog || 'Demo',
-          badgePks: s.badgePks || '27 controles'
-        }));
+        stages = data.stages.map((s, idx) => {
+          const telemArr = Array.isArray(s.telemetry) ? s.telemetry : [];
+          telemArr.p1Changes = Array.isArray(s.p1Changes) ? s.p1Changes : [];
+          telemArr.gEvents = Array.isArray(s.gEvents) ? s.gEvents : [];
+          telemArr.totalGpsJumpM = typeof s.totalGpsJumpM === 'number' ? s.totalGpsJumpM : 0;
+          const restoredDyn = s.dynamics || (telemArr.length > 10 ? detectVehicleDynamics(telemArr) : null);
+          return {
+            id: s.id || (idx + 1),
+            name: s.name || `Tramo ${idx + 1}`,
+            officialSegments: Array.isArray(s.officialSegments) ? s.officialSegments : [...DEMO_OFFICIAL],
+            baseOfficialSegments: Array.isArray(s.baseOfficialSegments) ? s.baseOfficialSegments : null,
+            telemetry: telemArr,
+            dynamics: restoredDyn,
+            checkpoints: Array.isArray(s.checkpoints) ? s.checkpoints : [...DEMO_CHECKPOINTS],
+            checkpointsText: s.checkpointsText || '',
+            videoUrl: s.videoUrl || 'https://youtu.be/d1Twwh0GhuA',
+            videoOffset: s.videoOffset !== undefined ? s.videoOffset : 48,
+            localVideoUrl: null,
+            localVideoName: null,
+            margin: s.margin || 180,
+            buffer: s.buffer || 2.5,
+            set2: s.set2 || -5.0,
+            vMax: s.vMax || 90,
+            bufferMode: s.bufferMode || 'exact',
+            adversarial: s.adversarial !== undefined ? s.adversarial : true,
+            p2Dv: s.p2Dv || 0,
+            compromiseCps: Array.isArray(s.compromiseCps) ? s.compromiseCps : [],
+            hasManualEdits: !!s.hasManualEdits,
+            optSegments: Array.isArray(s.optSegments) ? s.optSegments : [],
+            traps: Array.isArray(s.traps) ? s.traps : [],
+            results: [],
+            badgeZr: s.badgeZr || '16 tramos',
+            badgeLog: s.badgeLog || 'Demo',
+            badgePks: s.badgePks || '27 controles'
+          };
+        });
         activeStageIdx = Math.max(0, Math.min(stages.length - 1, data.activeStageIdx || 0));
         renderStageTabs();
         loadStageStateIntoUI(stages[activeStageIdx]);
@@ -3417,6 +4280,7 @@
         showToast("⚠️ Primero optimiza el tramo para exportar el CSV.", "error");
         return;
       }
+      mergeConsecutiveOptSegments(userOptSegments);
       let csvContent = "";
       userOptSegments.forEach(seg => {
         const dKmStr = (seg.d / 1000).toFixed(3).replace('.', ',');
@@ -3452,6 +4316,11 @@
             const dyn = detectVehicleDynamics(userTelemetry);
             stages[activeStageIdx].dynamics = dyn;
             stages[activeStageIdx].telemetry = [...userTelemetry];
+            stages[activeStageIdx].telemetry.p1Changes = userTelemetry.p1Changes;
+            stages[activeStageIdx].telemetry.gEvents = userTelemetry.gEvents;
+            stages[activeStageIdx].telemetry.totalGpsJumpM = userTelemetry.totalGpsJumpM;
+            stages[activeStageIdx].compromiseCps = [];
+            stages[activeStageIdx].hasManualEdits = false;
             updateDynamicsBadge(dyn);
             document.getElementById('badge-log').textContent = `${userTelemetry.length} pts`;
             document.getElementById('badge-log').className = "text-[10px] px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-400 font-mono border border-emerald-500/30";
@@ -3462,6 +4331,8 @@
           } else {
             userOfficialSegments = parseOfficialCSV(content);
             stages[activeStageIdx].baseOfficialSegments = null;
+            stages[activeStageIdx].compromiseCps = [];
+            stages[activeStageIdx].hasManualEdits = false;
             if (typeof resetP2UiSelector === 'function') resetP2UiSelector();
             document.getElementById('badge-zr').textContent = `${userOfficialSegments.length} tramos`;
             document.getElementById('badge-zr').className = "text-[10px] px-2 py-0.5 rounded-md bg-indigo-500/20 text-indigo-300 font-mono border border-indigo-500/30";
@@ -3485,6 +4356,8 @@
           if (detected === 'medias' && !content.includes('p;')) {
             userOfficialSegments = parseOfficialCSV(content);
             stages[activeStageIdx].baseOfficialSegments = null;
+            stages[activeStageIdx].compromiseCps = [];
+            stages[activeStageIdx].hasManualEdits = false;
             stages[activeStageIdx].officialSegments = [...userOfficialSegments];
             if (typeof resetP2UiSelector === 'function') resetP2UiSelector();
             document.getElementById('badge-zr').textContent = `${userOfficialSegments.length} tramos`;
@@ -3495,10 +4368,15 @@
             userTelemetry = parseTelemetryCSV(content);
             const dyn = detectVehicleDynamics(userTelemetry);
             stages[activeStageIdx].dynamics = dyn;
+            stages[activeStageIdx].compromiseCps = [];
+            stages[activeStageIdx].hasManualEdits = false;
             updateDynamicsBadge(dyn);
             document.getElementById('badge-log').textContent = `${userTelemetry.length} pts`;
             document.getElementById('badge-log').className = "text-[10px] px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-400 font-mono border border-emerald-500/30";
             stages[activeStageIdx].telemetry = [...userTelemetry];
+            stages[activeStageIdx].telemetry.p1Changes = userTelemetry.p1Changes;
+            stages[activeStageIdx].telemetry.gEvents = userTelemetry.gEvents;
+            stages[activeStageIdx].telemetry.totalGpsJumpM = userTelemetry.totalGpsJumpM;
             showToast(`✅ Log telemetría cargado: ${file.name} (${userTelemetry.length} puntos GPS)`, 'success');
             if (userOfficialSegments.length > 0) runUniversalOptimization();
           }
@@ -3513,14 +4391,19 @@
       document.getElementById('badge-pks').className = "text-[10px] px-2 py-0.5 rounded-md bg-cyan-500/20 text-cyan-300 font-mono border border-cyan-500/30";
       stages[activeStageIdx].checkpoints = [...userCheckpoints];
       stages[activeStageIdx].checkpointsText = document.getElementById('txt-pks').value;
+      stages[activeStageIdx].compromiseCps = (stages[activeStageIdx].compromiseCps || []).filter(cp => userCheckpoints.includes(cp));
       if (userOfficialSegments.length > 0) runUniversalOptimization();
     });
 
     document.getElementById('btn-clear-pks').addEventListener('click', () => {
       document.getElementById('txt-pks').value = '';
       userCheckpoints = [];
+      stages[activeStageIdx].checkpoints = [];
+      stages[activeStageIdx].checkpointsText = '';
+      stages[activeStageIdx].compromiseCps = [];
       document.getElementById('badge-pks').textContent = '0 controles';
       document.getElementById('badge-pks').className = "text-[10px] px-2 py-0.5 rounded-md bg-carbon-850 text-slate-400 font-mono border border-carbon-700";
+      if (userOfficialSegments.length > 0) runUniversalOptimization();
       showToast("Lista de controles limpiada", "info");
     });
 
@@ -3673,8 +4556,10 @@
         const vTarget = seg.v1;
         const distM = dEnd - dStart;
 
-        const nearestCp = cps.find(cp => cp > dStart && cp <= dEnd);
-        const isPhotocell = !!nearestCp;
+        const segCps = cps.filter(cp => cp > dStart && cp <= dEnd);
+        const nearestCp = segCps.length > 0 ? segCps[segCps.length - 1] : null;
+        const isPhotocell = segCps.length > 0;
+        const cpLabelStr = segCps.join(' / ');
 
         let badgeType = 'CRUCERO';
         let badgeClass = 'bg-slate-700 text-slate-200 border-slate-600';
@@ -3683,18 +4568,34 @@
         let advisory = '';
 
         const resInfo = stage.results ? stage.results.find(r => r.cp === nearestCp) : null;
+        const isCompCp = resInfo && ((resInfo.tactic && resInfo.tactic.includes('Compromiso')) || resInfo.delOpt < -0.05);
+        const regRoadbook = (userTelemetry && userTelemetry.length > 20)
+          ? analyzeSegmentPhysicalRegime(dStart, dEnd, dyn, userTelemetry, ofSegs)
+          : null;
         if (isPhotocell) {
-          if (resInfo && resInfo.delOpt > 0) {
+          if (isCompCp && resInfo.delOpt < -0.05) {
+            badgeType = 'COMPROMISO ENTRADA';
+            badgeClass = 'bg-purple-600/30 text-purple-200 border-purple-500/50';
+            icon = '🟣';
+            voiceCue = `A 50m... CONTROL PK ${cpLabelStr} -> CRUCERO ${vTarget.toFixed(2)} km/h | Agua ${seg.v2.toFixed(2)} (Adelanto ${resInfo.delOpt.toFixed(2)}s)`;
+            advisory = `Pivote de Compromiso Multi-Control: Paso programado ${resInfo.delOpt.toFixed(2)}s ADELANTADO sobre carnet oficial para recortar penalización en la siguiente zona virada. En pantalla Crisartech mantener 0.00s.`;
+          } else if (isCompCp) {
+            badgeType = 'COMPROMISO TÁCTICO';
+            badgeClass = 'bg-purple-600/30 text-purple-200 border-purple-500/50';
+            icon = '🟣';
+            voiceCue = `A 50m... CONTROL PK ${cpLabelStr} -> CRUCERO ${vTarget.toFixed(2)} km/h | Agua ${seg.v2.toFixed(2)} (Compromiso ${resInfo.delOpt >= 0 ? '+' : ''}${resInfo.delOpt.toFixed(2)}s)`;
+            advisory = `Zona virada en Compromiso Táctico: Déficit reducido a ${resInfo.delOpt >= 0 ? '+' : ''}${resInfo.delOpt.toFixed(2)}s gracias al adelanto pre-cargado en el control anterior.`;
+          } else if (resInfo && resInfo.delOpt > 0) {
             badgeType = 'MITIGACIÓN PARCIAL';
             badgeClass = 'bg-amber-600/30 text-amber-300 border-amber-500/50';
             icon = '⚠️';
-            voiceCue = `A 50m... CONTROL PK ${nearestCp} -> CRUCERO ${vTarget.toFixed(2)} km/h | Agua ${seg.v2.toFixed(2)} (Aceptar +${resInfo.delOpt.toFixed(2)}s)`;
+            voiceCue = `A 50m... CONTROL PK ${cpLabelStr} -> CRUCERO ${vTarget.toFixed(2)} km/h | Agua ${seg.v2.toFixed(2)} (Aceptar +${resInfo.delOpt.toFixed(2)}s)`;
             advisory = `Recta corta: Mitigación parcial física. Aceptar déficit residual inevitable (+${resInfo.delOpt.toFixed(2)}s) sin sobrepilotar ni arriesgar.`;
           } else {
             badgeType = 'FOTOCÉLULA';
             badgeClass = 'bg-emerald-600/30 text-emerald-300 border-emerald-500/50';
             icon = '🏁';
-            voiceCue = `A 50m... FOTOCÉLULA (PK ${nearestCp}) -> MANTÉN CRUCERO ${vTarget.toFixed(2)} km/h | Agua ${seg.v2.toFixed(2)}`;
+            voiceCue = `A 50m... FOTOCÉLULA (PK ${cpLabelStr}) -> MANTÉN CRUCERO ${vTarget.toFixed(2)} km/h | Agua ${seg.v2.toFixed(2)}`;
             advisory = `Meseta de invarianza estricta (vcruce = voficial). Tolerancia ±15m del comisario blindada (0.00s exactos).`;
           }
         } else if (vTarget >= 82) {
@@ -3703,18 +4604,20 @@
           icon = '🚀';
           voiceCue = `En 60m... 3, 2, 1... ¡GAS A FONDO! -> Poner ${vTarget.toFixed(2)} km/h | Agua ${seg.v2.toFixed(2)}`;
           advisory = `Recta de carga táctica. Salida limpia con rampa ax: ${dyn.ax.toFixed(2)}g.`;
-        } else if (vTarget <= 52) {
-          badgeType = 'FRENA Y TRAZA';
+        } else if (vTarget <= 52 || (regRoadbook && regRoadbook.isSaturated)) {
+          badgeType = (regRoadbook && regRoadbook.isEngineSat) ? 'TRACCIÓN / SUBIDA' : 'FRENA Y TRAZA';
           badgeClass = 'bg-rose-600/30 text-rose-300 border-rose-500/50';
-          icon = '🛑';
-          voiceCue = `En 80m... 3, 2, 1... ¡FRENA Y RELAJA! -> ${vTarget.toFixed(2)} km/h | Agua ${seg.v2.toFixed(2)}`;
-          advisory = `Zona revirada. Consumir colchón cómodamente sin derrapar (μ límite: ${dyn.mu.toFixed(2)}g).`;
+          icon = (regRoadbook && regRoadbook.isEngineSat) ? '⛰️' : '🛑';
+          voiceCue = `En 80m... 3, 2, 1... ¡${(regRoadbook && regRoadbook.isEngineSat) ? 'TRACCIONA LIMPIO' : 'FRENA Y RELAJA'}! -> ${vTarget.toFixed(2)} km/h | Agua ${seg.v2.toFixed(2)}`;
+          advisory = (regRoadbook && regRoadbook.isEngineSat)
+            ? `Zona saturada por motor/pendiente (Vreal ${regRoadbook.vCleanLogKmh.toFixed(1)} km/h): aprovechar par motor sin forzar.`
+            : `Zona revirada. Consumir colchón cómodamente sin derrapar (μ límite: ${dyn.mu.toFixed(2)}g).`;
         } else {
           badgeType = 'CRUCERO OFICIAL';
           badgeClass = 'bg-indigo-600/30 text-indigo-300 border-indigo-500/50';
           icon = '🎯';
           voiceCue = `En 50m... Media a ${vTarget.toFixed(2)} km/h | Agua ${seg.v2.toFixed(2)}`;
-          advisory = `Ritmo estabilizado de enlace.`;
+          advisory = `Ritmo estabilizado de enlace${regRoadbook ? ` (Kamm ${(regRoadbook.uKammAvg * 100).toFixed(0)}% · Desahogado)` : ''}.`;
         }
 
         if (distM > 300 && vTarget >= 75) {
@@ -3774,6 +4677,213 @@
       if (modal) modal.classList.add('hidden');
     });
     
+    function buildPocketDashboardPdfHtml() {
+      const stage = stages[activeStageIdx] || { name: 'Tramo 1' };
+      const optSegs = userOptSegments || [];
+      const ofSegs = userOfficialSegments || [];
+      const cps = userCheckpoints || [];
+      const resList = userResults || [];
+      const totalDist = ofSegs.length > 0 ? ofSegs[ofSegs.length - 1].d : 0;
+      const totalKm = (totalDist / 1000).toFixed(3).replace('.', ',');
+      const totalTimeStr = formatTime(getTheoreticalTime(totalDist, optSegs, false));
+      const vMaxStraight = parseInt(document.getElementById('rng-vmax')?.value) || 90;
+      const deltaSet2 = parseFloat(document.getElementById('rng-set2')?.value) || -5.0;
+      const p2State = stage.p2State || { active: false };
+      const ptsTheorStr = document.getElementById('stat-pts-theor') ? document.getElementById('stat-pts-theor').textContent : '0.0 pts';
+      const ptsRealStr = document.getElementById('stat-pts-after') ? document.getElementById('stat-pts-after').textContent : '0.0 pts';
+      const compCount = Array.isArray(stage.compromiseCps) ? stage.compromiseCps.length : 0;
+
+      let prevD = 0;
+      const rowsData = optSegs.map((seg, idx) => {
+        const dStart = prevD;
+        const dEnd = seg.d;
+        const distM = dEnd - dStart;
+        const dtOf = Math.max(0.1, getTheoreticalTime(dEnd, ofSegs, false) - getTheoreticalTime(dStart, ofSegs, false));
+        const vOf = (distM / dtOf) * 3.6;
+        const advEnd = getTheoreticalTime(dEnd, ofSegs, false) - getTheoreticalTime(dEnd, optSegs, false);
+        const segCps = cps.filter(cp => cp > dStart && cp <= dEnd);
+        let note = 'Crucero';
+        let rowBg = '';
+        let noteColor = '#334155';
+
+        if (segCps.length > 0) {
+          const lastCp = segCps[segCps.length - 1];
+          const rInfo = resList.find(r => r.cp === lastCp);
+          const cpKmList = segCps.map(c => (c / 1000).toFixed(3).replace('.', ',')).join('/');
+          if (rInfo && ((rInfo.tactic && rInfo.tactic.includes('Compromiso')) || rInfo.delOpt < -0.05)) {
+            note = `🟣 PC ${cpKmList} (${rInfo.delOpt >= 0 ? '+' : ''}${rInfo.delOpt.toFixed(2)}s)`;
+            rowBg = '#f3e8ff';
+            noteColor = '#6b21a8';
+          } else if (rInfo && rInfo.delOpt > 0.05) {
+            note = `⚠️ PC ${cpKmList} (+${rInfo.delOpt.toFixed(2)}s)`;
+            rowBg = '#fef3c7';
+            noteColor = '#92400e';
+          } else {
+            note = `🏁 PC ${cpKmList} (0,00s)`;
+            rowBg = '#ecfdf5';
+            noteColor = '#065f46';
+          }
+        } else if (seg.v1 > vOf + 1.2) {
+          note = `🚀 Carga (+${Math.max(0, advEnd).toFixed(1)}s)`;
+          noteColor = '#047857';
+        } else if (seg.v1 < vOf - 1.2) {
+          note = `🛑 Trazar (${advEnd >= 0 ? '+' : ''}${advEnd.toFixed(1)}s)`;
+          noteColor = '#be123c';
+        }
+        prevD = dEnd;
+        return {
+          num: idx + 1,
+          pkStart: (dStart / 1000).toFixed(3).replace('.', ','),
+          pkEnd: (dEnd / 1000).toFixed(3).replace('.', ','),
+          distM,
+          vOf: vOf.toFixed(2).replace('.', ','),
+          v1: seg.v1.toFixed(2).replace('.', ','),
+          v2: seg.v2.toFixed(2).replace('.', ','),
+          note,
+          rowBg,
+          noteColor
+        };
+      });
+
+      const useTwoCols = rowsData.length > 22;
+      const half = useTwoCols ? Math.ceil(rowsData.length / 2) : rowsData.length;
+      const col1 = rowsData.slice(0, half);
+      const col2 = useTwoCols ? rowsData.slice(half) : [];
+
+      const renderTableBlock = (list) => `
+        <table class="sheet-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>PK INICIO</th>
+              <th>PK FIN</th>
+              <th>SECO v1</th>
+              <th>AGUA v2</th>
+              <th>OFIC.</th>
+              <th>NOTA / CONTROL</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${list.map(r => `
+              <tr style="${r.rowBg ? `background:${r.rowBg};` : ''}">
+                <td class="c-num">${r.num}</td>
+                <td class="c-pk">${r.pkStart}</td>
+                <td class="c-pkEnd">${r.pkEnd}</td>
+                <td class="c-v1">${r.v1}</td>
+                <td class="c-v2">${r.v2}</td>
+                <td class="c-vof">${r.vOf}</td>
+                <td class="c-note" style="color:${r.noteColor};">${r.note}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      `;
+
+      return `<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Chuleta PDF Salpicadero - ${stage.name} - Crisartech Pro</title>
+  <style>
+    @page { size: A4 portrait; margin: 7mm; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', Roboto, Arial, sans-serif; color: #0f172a; background: #fff; font-size: 10px; line-height: 1.25; }
+    .header { display: flex; align-items: center; justify-content: space-between; border-bottom: 2.5px solid #0f172a; padding-bottom: 5px; margin-bottom: 6px; }
+    .title-box h1 { font-size: 15px; font-weight: 900; letter-spacing: 0.4px; text-transform: uppercase; color: #0f172a; }
+    .title-box p { font-size: 9.5px; color: #475569; font-weight: 600; }
+    .meta-pills { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+    .pill { border: 1.2px solid #cbd5e1; border-radius: 5px; padding: 2px 6px; font-size: 9.5px; font-weight: 700; background: #f8fafc; }
+    .pill strong { color: #0f172a; font-size: 10.5px; }
+    .grid-wrap { display: grid; grid-template-columns: ${useTwoCols ? '1fr 1fr' : '1fr'}; gap: 8px; align-items: start; }
+    .sheet-table { width: 100%; border-collapse: collapse; font-family: 'Consolas', 'Courier New', monospace; font-size: ${useTwoCols ? '9.3px' : '10.5px'}; }
+    .sheet-table th { background: #0f172a; color: #ffffff; font-weight: 800; padding: 3.5px 4px; text-align: left; border: 1px solid #0f172a; font-size: 8.8px; }
+    .sheet-table td { padding: 2.8px 4px; border: 1px solid #cbd5e1; white-space: nowrap; }
+    .c-num { color: #64748b; font-weight: 700; text-align: center; width: 20px; }
+    .c-pk { font-weight: 900; color: #0f172a; font-size: ${useTwoCols ? '10px' : '11px'}; }
+    .c-pkEnd { color: #475569; }
+    .c-v1 { font-weight: 900; color: #047857; background: rgba(16,185,129,0.10); text-align: right; font-size: ${useTwoCols ? '10.5px' : '11.5px'}; }
+    .c-v2 { font-weight: 800; color: #0369a1; text-align: right; }
+    .c-vof { color: #64748b; text-align: right; }
+    .c-note { font-family: 'Segoe UI', Arial, sans-serif; font-weight: 700; font-size: 8.8px; overflow: hidden; text-overflow: ellipsis; }
+    .footer { margin-top: 6px; padding-top: 4px; border-top: 1.5px solid #94a3b8; display: flex; justify-content: space-between; font-size: 8.8px; color: #475569; font-weight: 600; }
+    .no-print-bar { background: #0f172a; color: #fff; padding: 8px 14px; display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; border-radius: 6px; }
+    .btn-print { background: #10b981; color: #fff; border: none; padding: 6px 14px; border-radius: 5px; font-weight: 800; cursor: pointer; font-size: 12px; }
+    @media print { .no-print-bar { display: none !important; } }
+  </style>
+</head>
+<body>
+  <div class="no-print-bar">
+    <span>📄 <strong>Chuleta de Bolsillo 1 Página (${stage.name})</strong> — Selecciona "Guardar como PDF" en el destino de impresión</span>
+    <button class="btn-print" onclick="window.print()">🖨️ Guardar PDF / Imprimir</button>
+  </div>
+  <div class="header">
+    <div class="title-box">
+      <h1>CRISARTECH OPTIMIZER PRO — ${stage.name}</h1>
+      <p>CHULETA TÁCTICA DE SALPICADERO (1 PÁGINA) · By Roberto Rentería · Cierre Meta 0,000 s</p>
+    </div>
+    <div class="meta-pills">
+      <span class="pill">Dist: <strong>${totalKm} km</strong></span>
+      <span class="pill">T. Total: <strong>${totalTimeStr}</strong></span>
+      <span class="pill">Cambios: <strong>${rowsData.length}</strong></span>
+      <span class="pill">Vmax: <strong>${vMaxStraight} km/h</strong> (Agua ${deltaSet2.toFixed(1)})</span>
+      ${p2State.active ? `<span class="pill">P2: <strong>${p2State.avgDv >= 0 ? '+' : ''}${p2State.avgDv.toFixed(1)} km/h</strong></span>` : ''}
+      ${compCount >= 2 ? `<span class="pill">Compromiso: <strong>${compCount} PCs</strong></span>` : ''}
+      <span class="pill">Óptimo: <strong>${ptsTheorStr}</strong> (Real ${ptsRealStr})</span>
+    </div>
+  </div>
+  <div class="grid-wrap">
+    ${renderTableBlock(col1)}
+    ${useTwoCols ? renderTableBlock(col2) : ''}
+  </div>
+  <div class="footer">
+    <span>LEYENDA: 🏁 PC Franco (0,00s) | 🟣 Compromiso Multi-Control | ⚠️ Mitigación Física | 🚀 Carga de Colchón | 🛑 Zona Virada</span>
+    <span>Formato CSV USB: PK_FIN_KM ; SECO_V1 ; AGUA_V2</span>
+  </div>
+</body>
+</html>`;
+    }
+
+    function exportPocketDashboardPDF() {
+      if (!userOptSegments || userOptSegments.length === 0) {
+        showToast('⚠️ Primero optimiza el tramo para generar el PDF.', 'error');
+        return;
+      }
+      const htmlDoc = buildPocketDashboardPdfHtml();
+      if (typeof window !== 'undefined' && typeof window.open === 'function') {
+        const printWin = window.open('', '_blank', 'width=920,height=780');
+        if (printWin && printWin.document) {
+          printWin.document.open();
+          printWin.document.write(htmlDoc);
+          printWin.document.close();
+          setTimeout(() => {
+            try { printWin.focus(); printWin.print(); } catch (e) {}
+          }, 250);
+          showToast('📄 Chuleta PDF de 1 página lista para guardar o imprimir', 'success');
+          return htmlDoc;
+        }
+      }
+      // Fallback blob download if popup blocked
+      const blob = new Blob([htmlDoc], { type: 'text/html;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      const currentStage = stages[activeStageIdx] || { id: 1, name: 'tramo_1' };
+      const cleanName = currentStage.name.toLowerCase().replace(/\s+/g, '_').replace(/[^a-z0-9_]/g, '');
+      link.setAttribute('href', url);
+      link.setAttribute('download', `chuleta_salpicadero_${cleanName}.html`);
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      showToast('📄 Chuleta descargada (ábrela y pulsa Ctrl+P para guardar como PDF)', 'info');
+      return htmlDoc;
+    }
+
+    const btnPdfPocket = document.getElementById('btn-export-pdf-pocket');
+    if (btnPdfPocket) btnPdfPocket.addEventListener('click', exportPocketDashboardPDF);
+    const btnPdfTable = document.getElementById('btn-export-pdf-table');
+    if (btnPdfTable) btnPdfTable.addEventListener('click', exportPocketDashboardPDF);
+    const btnPdfModal = document.getElementById('btn-export-pdf-modal');
+    if (btnPdfModal) btnPdfModal.addEventListener('click', exportPocketDashboardPDF);
+
     const btnPrintRoadbook = document.getElementById('btn-print-roadbook');
     if (btnPrintRoadbook) btnPrintRoadbook.addEventListener('click', () => {
       window.print();
@@ -3866,13 +4976,21 @@
     // Restore Demo Button
     document.getElementById('btn-load-demo').addEventListener('click', () => {
       userOfficialSegments = [...DEMO_OFFICIAL];
+      userTelemetry = [];
       stages[activeStageIdx].officialSegments = [...DEMO_OFFICIAL];
+      stages[activeStageIdx].telemetry = [];
+      stages[activeStageIdx].dynamics = null;
       stages[activeStageIdx].baseOfficialSegments = null;
+      stages[activeStageIdx].compromiseCps = [];
+      stages[activeStageIdx].hasManualEdits = false;
+      stages[activeStageIdx].p2Dv = 0;
       if (typeof resetP2UiSelector === 'function') resetP2UiSelector();
       userCheckpoints = [...DEMO_CHECKPOINTS];
       document.getElementById('txt-pks').value = DEMO_CHECKPOINTS.map(p => (p / 1000).toFixed(3).replace('.', ',')).join('\n');
       document.getElementById('badge-zr').textContent = `${DEMO_OFFICIAL.length} tramos`;
       document.getElementById('badge-zr').className = "text-[10px] px-2 py-0.5 rounded-md bg-indigo-500/20 text-indigo-300 font-mono border border-indigo-500/30";
+      document.getElementById('badge-log').textContent = "Demo";
+      document.getElementById('badge-log').className = "text-[10px] px-2 py-0.5 rounded-md bg-carbon-850 text-slate-400 font-mono border border-carbon-700";
       document.getElementById('badge-pks').textContent = `${DEMO_CHECKPOINTS.length} controles`;
       document.getElementById('badge-pks').className = "text-[10px] px-2 py-0.5 rounded-md bg-cyan-500/20 text-cyan-300 font-mono border border-cyan-500/30";
       stages[activeStageIdx].checkpoints = [...userCheckpoints];
@@ -4053,6 +5171,57 @@
         }
       });
     }
+
+    function toggleCompromiseCp(cpVal, isChecked) {
+      const stg = stages[activeStageIdx];
+      if (!stg) return;
+      if (!Array.isArray(stg.compromiseCps)) stg.compromiseCps = [];
+      const set = new Set(stg.compromiseCps);
+      if (isChecked) set.add(cpVal);
+      else set.delete(cpVal);
+      stg.compromiseCps = Array.from(set).sort((a, b) => a - b);
+      runUniversalOptimization();
+    }
+
+    function autoSelectCompromiseCps() {
+      const stg = stages[activeStageIdx];
+      if (!stg || !userCheckpoints.length) return;
+      // Primero correr en modo limpio (0 compromisos) para detectar los controles que realmente sufren déficit residual
+      stg.compromiseCps = [];
+      runUniversalOptimization();
+      const autoSet = new Set();
+      for (let k = 0; k < userResults.length; k++) {
+        if (userResults[k].delOpt > 0.30 && k > 0) {
+          autoSet.add(userResults[k].cp);
+          autoSet.add(userResults[k - 1].cp);
+          // Si k-1 también tenía déficit (>0.20s) y k >= 2, incluir k-2 como pivote de entrada con recta previa
+          if (userResults[k - 1].delOpt > 0.20 && k >= 2) {
+            autoSet.add(userResults[k - 2].cp);
+          }
+        }
+      }
+      stg.compromiseCps = Array.from(autoSet).sort((a, b) => a - b);
+      runUniversalOptimization();
+      if (stg.compromiseCps.length >= 2) {
+        showToast(`🎯 Compromiso Táctico activado en ${stg.compromiseCps.length} controles (${stg.compromiseCps.join(', ')} m)`, 'success');
+      } else {
+        showToast('ℹ️ No hay controles con déficit residual significativo que requieran compromiso.', 'info');
+      }
+    }
+
+    function clearCompromiseCps() {
+      const stg = stages[activeStageIdx];
+      if (!stg) return;
+      stg.compromiseCps = [];
+      runUniversalOptimization();
+      showToast('🟢 Compromiso desactivado (0,00 s estricto en todos los controles)', 'info');
+    }
+
+    const btnAutoComp = document.getElementById('btn-auto-compromise');
+    if (btnAutoComp) btnAutoComp.addEventListener('click', autoSelectCompromiseCps);
+
+    const btnClearComp = document.getElementById('btn-clear-compromise');
+    if (btnClearComp) btnClearComp.addEventListener('click', clearCompromiseCps);
 
     const btnResetManual = document.getElementById('btn-reset-manual-edits');
     if (btnResetManual) {

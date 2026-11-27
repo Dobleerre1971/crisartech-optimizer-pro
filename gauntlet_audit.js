@@ -306,11 +306,13 @@ function auditP2Delta(dv) {
   const bef = parseFloat(elMap['stat-pts-before'].textContent);
   const thr = parseFloat(elMap['stat-pts-theor'].textContent);
   const rl = parseFloat(elMap['stat-pts-after'].textContent);
-  const ok = mDry < 0.03 && mWet < 0.03 && maxCpD < 0.5 && maxCpW < 0.5 && maxDebtP2D <= 0.15 && maxDebtP2W <= 0.15 && sprintP2V === 0 && minD >= 120 && segsP2.length <= 48 && wetV === 0 && capV === 0 && sinV === 0 && lastOk && thr < bef * 0.85 && rl < bef * 0.85 && rl >= thr && thr >= ptsTheor;
-  console.log(`[${ok ? 'PASS' : 'FAIL'}] P2-6 (+${dv} km/h Strict): Meta=${mDry.toFixed(4)}/${mWet.toFixed(4)}s, CP=${maxCpD.toFixed(2)}/${maxCpW.toFixed(2)}s, Debt=${maxDebtP2D.toFixed(2)}/${maxDebtP2W.toFixed(2)}s, SprintV=${sprintP2V}, minD=${minD}m, segs=${segsP2.length}, sinV=${sinV}, wetV=${wetV}, Score=${bef}->${thr}|${rl}`);
+  const dvSignOk = dv >= 0 ? (thr >= ptsTheor) : (thr <= ptsTheor + 0.05);
+  const pdfNegOk = dv >= 0 ? true : (buildPocketDashboardPdfHtml().includes(`P2: <strong>${dv.toFixed(1)} km/h</strong>`));
+  const ok = mDry < 0.03 && mWet < 0.03 && maxCpD < 0.5 && maxCpW < 0.5 && maxDebtP2D <= 0.15 && maxDebtP2W <= 0.15 && sprintP2V === 0 && minD >= 120 && segsP2.length <= 48 && wetV === 0 && capV === 0 && sinV === 0 && lastOk && thr < bef * 0.85 && rl < bef * 0.85 && rl >= thr && dvSignOk && pdfNegOk;
+  console.log(`[${ok ? 'PASS' : 'FAIL'}] P2-6 (${dv >= 0 ? '+' : ''}${dv} km/h Strict): Meta=${mDry.toFixed(4)}/${mWet.toFixed(4)}s, CP=${maxCpD.toFixed(2)}/${maxCpW.toFixed(2)}s, Debt=${maxDebtP2D.toFixed(2)}/${maxDebtP2W.toFixed(2)}s, SprintV=${sprintP2V}, minD=${minD}m, segs=${segsP2.length}, sinV=${sinV}, wetV=${wetV}, Score=${bef}->${thr}|${rl}`);
   return ok;
 }
-const p2_6_ok = auditP2Delta(3) && auditP2Delta(5);
+const p2_6_ok = auditP2Delta(3) && auditP2Delta(5) && auditP2Delta(-2) && auditP2Delta(-3);
 
 // G13: High Vmax (120 km/h) con aislamiento de estado y verificación completa
 userTelemetry = parseTelemetryCSV(logText);
@@ -419,6 +421,237 @@ stages = [{ id: 99, name: 'Temp', officialSegments: [], telemetry: [], checkpoin
 const restoredOk = restoreRallyFromJSON(savedRallyJson, false) && stages[0].name === 'Tramo 1' && stages[0].officialSegments.length === DEMO_OFFICIAL.length;
 console.log(`[${restoredOk ? 'PASS' : 'FAIL'}] G21 Rally JSON Save/Restore Round-Trip: restored=${restoredOk}, stages=${stages.length}`);
 
-const p2AllPass = p2_1_ok && p2_2_ok && p2_4_ok && p2_5_ok && p2_6_ok && g13Ok && g14Ok && g15Ok && p2_7_ok && g18SpeedCheck && g19GpsMapOk && g20Ok && restoredOk;
+// G22-G24: Multi-Checkpoint Tactical Compromise Audit
+userTelemetry = parseTelemetryCSV(logText);
+stages[activeStageIdx].dynamics = detectVehicleDynamics(userTelemetry);
+userOfficialSegments = [...DEMO_OFFICIAL];
+userCheckpoints = [...DEMO_CHECKPOINTS];
+stages[activeStageIdx].compromiseCps = [];
+runUniversalOptimization();
+const baseTheorComp = parseFloat(elMap['stat-pts-theor'].textContent);
+const baseRealComp = parseFloat(elMap['stat-pts-after'].textContent);
+
+// G22: Activate Multi-Checkpoint Compromise on {6177, 6909, 7488} and also verify autoSelectCompromiseCps() in both Log and Demo modes
+stages[activeStageIdx].compromiseCps = [6177, 6909, 7488];
+runUniversalOptimization();
+const compSegs = stages[activeStageIdx].optSegments;
+const compTheor = parseFloat(elMap['stat-pts-theor'].textContent);
+const compReal = parseFloat(elMap['stat-pts-after'].textContent);
+const off6177 = getTheoreticalTime(6177, compSegs, false) - getTheoreticalTime(6177, userOfficialSegments, false);
+let maxNonCompCpErr = 0;
+userCheckpoints.forEach(cp => {
+  if (![6177, 6909, 7488].includes(cp)) {
+    const eD = Math.abs(getTheoreticalTime(cp, compSegs, false) - getTheoreticalTime(cp, userOfficialSegments, false));
+    const eW = Math.abs(getTheoreticalTime(cp, compSegs, true) - getTheoreticalTime(cp, userOfficialSegments, true));
+    maxNonCompCpErr = Math.max(maxNonCompCpErr, eD, eW);
+  }
+});
+autoSelectCompromiseCps();
+const autoLogTheor = parseFloat(elMap['stat-pts-theor'].textContent);
+const autoLogReal = parseFloat(elMap['stat-pts-after'].textContent);
+
+// Also check Demo mode (no log) auto-compromise
+userTelemetry = [];
+stages[activeStageIdx].dynamics = null;
+stages[activeStageIdx].compromiseCps = [];
+runUniversalOptimization();
+const baseDemoTheor = parseFloat(elMap['stat-pts-theor'].textContent);
+const baseDemoReal = parseFloat(elMap['stat-pts-after'].textContent);
+autoSelectCompromiseCps();
+const autoDemoTheor = parseFloat(elMap['stat-pts-theor'].textContent);
+const autoDemoReal = parseFloat(elMap['stat-pts-after'].textContent);
+
+// Restore log state for G23/G24
+userTelemetry = parseTelemetryCSV(logText);
+stages[activeStageIdx].dynamics = detectVehicleDynamics(userTelemetry);
+stages[activeStageIdx].compromiseCps = [6177, 6909, 7488];
+runUniversalOptimization();
+
+const g22Ok = off6177 < -0.15 && compTheor < baseTheorComp - 0.15 && compReal < baseRealComp - 0.15 &&
+              autoLogTheor < baseTheorComp - 0.15 && autoLogReal < baseRealComp - 0.30 &&
+              autoDemoTheor < baseDemoTheor - 0.15 && autoDemoReal < baseDemoReal - 0.30 &&
+              maxNonCompCpErr < 0.05;
+console.log(`[${g22Ok ? 'PASS' : 'FAIL'}] G22 Multi-CP & Auto-Compromise: Log(${baseTheorComp}/${baseRealComp}->${autoLogTheor}/${autoLogReal}), Demo(${baseDemoTheor}/${baseDemoReal}->${autoDemoTheor}/${autoDemoReal}), nonCompCp=${maxNonCompCpErr.toFixed(3)}s`);
+
+// G23: Physical & Table Invariants Under Compromise (Meta, MinLen, No-Debt G16, CP Sprint G17, Wet<=Dry-1)
+const compMetaD = Math.abs(getTheoreticalTime(totalDist, compSegs, false) - getTheoreticalTime(totalDist, userOfficialSegments, false));
+const compMetaW = Math.abs(getTheoreticalTime(totalDist, compSegs, true) - getTheoreticalTime(totalDist, userOfficialSegments, true));
+const compDebt = checkNoDebtAndSprint(compSegs, userOfficialSegments, userCheckpoints);
+let compMinD = Infinity;
+compSegs.forEach((s, i) => { const d = s.d - (i > 0 ? compSegs[i - 1].d : 0); if (d < compMinD) compMinD = d; });
+const g23Ok = compMetaD < 0.03 && compMetaW < 0.03 && compMinD >= 120 && compDebt.maxDebtD <= 0.15 && compDebt.maxDebtW <= 0.15 && compDebt.sprintViols.length === 0 && compSegs.every(s => s.v2 <= s.v1 - 0.9);
+console.log(`[${g23Ok ? 'PASS' : 'FAIL'}] G23 Compromise Invariants (Meta/G16/G17): Meta=${compMetaD.toFixed(4)}/${compMetaW.toFixed(4)}s, Debt=${compDebt.maxDebtD.toFixed(2)}/${compDebt.maxDebtW.toFixed(2)}s, SprintV=${compDebt.sprintViols.length}`);
+
+// G24: Null-Compromise Guard (1 isolated CP or 0-loss CPs) & Clean Reset
+stages[activeStageIdx].compromiseCps = [6177]; // 1 isolated CP -> must be no-op
+runUniversalOptimization();
+const singleCpOff = Math.abs(getTheoreticalTime(6177, stages[activeStageIdx].optSegments, false) - getTheoreticalTime(6177, userOfficialSegments, false));
+stages[activeStageIdx].compromiseCps = [1148, 1836]; // 0-loss CPs -> must be no-op
+runUniversalOptimization();
+const zeroLossOff = Math.abs(getTheoreticalTime(1148, stages[activeStageIdx].optSegments, false) - getTheoreticalTime(1148, userOfficialSegments, false));
+clearCompromiseCps();
+const resetTheor = parseFloat(elMap['stat-pts-theor'].textContent);
+const g24Ok = singleCpOff < 0.02 && zeroLossOff < 0.02 && Math.abs(resetTheor - baseTheorComp) < 0.01;
+console.log(`[${g24Ok ? 'PASS' : 'FAIL'}] G24 Null-Compromise Guard & Reset: singleOff=${singleCpOff.toFixed(3)}s, zeroLossOff=${zeroLossOff.toFixed(3)}s, resetTheor=${resetTheor}`);
+
+// G25: Manual Edits + Compromise + P2 + p1Changes survive JSON Serialize/Restore and Stage Switch
+userTelemetry = parseTelemetryCSV(logText);
+stages[activeStageIdx].telemetry = userTelemetry;
+userOfficialSegments = [...DEMO_OFFICIAL];
+stages[activeStageIdx].officialSegments = userOfficialSegments;
+stages[activeStageIdx].compromiseCps = [6177, 6909, 7488];
+runUniversalOptimization();
+const g25TargetIdx = 0;
+const g25CustomV1 = Math.max(25, Math.min(89, stages[activeStageIdx].optSegments[g25TargetIdx].v1 - 1.2));
+applyManualSegmentEdit(g25TargetIdx, 'v1', g25CustomV1);
+const jsonG25 = serializeRallyState();
+stages = [{ id: 99, name: 'Blank', officialSegments: [], telemetry: [], checkpoints: [] }];
+restoreRallyFromJSON(jsonG25, false);
+const g25RestoredV1 = stages[activeStageIdx].optSegments[g25TargetIdx].v1;
+const g25RestoredComp = (stages[activeStageIdx].compromiseCps || []).length === 3;
+const g25RestoredP1Chg = Array.isArray(stages[activeStageIdx].telemetry.p1Changes) && stages[activeStageIdx].telemetry.p1Changes.length > 0;
+const g25RestoredGEv = Array.isArray(stages[activeStageIdx].telemetry.gEvents) && stages[activeStageIdx].telemetry.gEvents.length >= 10;
+const g25RestoredDyn = stages[activeStageIdx].dynamics && stages[activeStageIdx].dynamics.gJumpsCount >= 10;
+const g25Ok = Math.abs(g25RestoredV1 - g25CustomV1) < 0.05 && g25RestoredComp && g25RestoredP1Chg && g25RestoredGEv && g25RestoredDyn;
+console.log(`[${g25Ok ? 'PASS' : 'FAIL'}] G25 JSON Round-Trip (ManualEdit+Compromise+p1Changes+gEvents+Dyn): v1=${g25CustomV1}->${g25RestoredV1}, comp=${g25RestoredComp}, p1Chg=${g25RestoredP1Chg}, gEv=${g25RestoredGEv}, dyn=${!!g25RestoredDyn}`);
+
+// G26: Boundary & High-Cap Manual Segment Edit (last segment + vMax clamping + Meta closure)
+stages[activeStageIdx].compromiseCps = [];
+runUniversalOptimization();
+const lastIdx = stages[activeStageIdx].optSegments.length - 1;
+applyManualSegmentEdit(lastIdx, 'v1', 130.0); // must clamp to vMaxStraight (90)
+const clampedV1 = stages[activeStageIdx].optSegments[lastIdx].v1;
+const g26MetaD = Math.abs(getTheoreticalTime(totalDist, stages[activeStageIdx].optSegments, false) - getTheoreticalTime(totalDist, userOfficialSegments, false));
+const g26MetaW = Math.abs(getTheoreticalTime(totalDist, stages[activeStageIdx].optSegments, true) - getTheoreticalTime(totalDist, userOfficialSegments, true));
+const g26WetOk = stages[activeStageIdx].optSegments.every(s => s.v2 <= s.v1 - 0.9);
+const g26Ok = Math.abs(clampedV1 - 90.0) < 0.05 && g26MetaD < 0.05 && g26MetaW < 0.05 && g26WetOk;
+console.log(`[${g26Ok ? 'PASS' : 'FAIL'}] G26 Boundary Manual Edit (LastSeg+VmaxClamp+Meta): clampedV1=${clampedV1}, Meta=${g26MetaD.toFixed(4)}/${g26MetaW.toFixed(4)}s, wetOk=${g26WetOk}`);
+
+// G27: Compromise in P2 (+3 km/h) + Copilot Roadbook Compromise Alerts + Byte Parity
+applyP2DeltaV(3);
+stages[activeStageIdx].compromiseCps = [];
+runUniversalOptimization();
+const p2BaseTheor = parseFloat(elMap['stat-pts-theor'].textContent);
+const p2BaseReal = parseFloat(elMap['stat-pts-after'].textContent);
+autoSelectCompromiseCps();
+const p2CompTheor = parseFloat(elMap['stat-pts-theor'].textContent);
+const p2CompReal = parseFloat(elMap['stat-pts-after'].textContent);
+const p2HasCompBadge = stages[activeStageIdx].results.some(r => r.tactic && r.tactic.includes('Compromiso'));
+renderRoadbookModal();
+const rbHtml = elMap['roadbook-content'].innerHTML || '';
+const rbHasCompCue = rbHtml.includes('COMPROMISO ENTRADA') || rbHtml.includes('COMPROMISO TÁCTICO');
+applyP2DeltaV(0);
+const htmlIndex = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8');
+const htmlApp = fs.readFileSync(path.join(__dirname, 'app_optimizador_crisartech.html'), 'utf8');
+const byteParityOk = htmlIndex === htmlApp;
+const g27Ok = p2CompTheor <= p2BaseTheor && p2CompReal < p2BaseReal - 0.10 && p2HasCompBadge && rbHasCompCue && byteParityOk;
+console.log(`[${g27Ok ? 'PASS' : 'FAIL'}] G27 P2 Compromise + Roadbook Cues + File Parity: P2(${p2BaseTheor}/${p2BaseReal}->${p2CompTheor}/${p2CompReal}), badge=${p2HasCompBadge}, rb=${rbHasCompCue}, parity=${byteParityOk}`);
+
+// G28: 1-Page Dashboard Pocket PDF Export (buildPocketDashboardPdfHtml & exportPocketDashboardPDF)
+stages[activeStageIdx].compromiseCps = [6177, 6909, 7488];
+runUniversalOptimization();
+const pdfHtml = buildPocketDashboardPdfHtml();
+const pdfSegCount = stages[activeStageIdx].optSegments.length;
+const pdfHasAllRows = (pdfHtml.match(/<td class="c-num">/g) || []).length === pdfSegCount;
+const pdfHasTwoCols = pdfSegCount > 22 ? pdfHtml.includes('grid-template-columns: 1fr 1fr') : true;
+const pdfHasCompNote = pdfHtml.includes('🟣 PC');
+const g28Ok = pdfHasAllRows && pdfHasTwoCols && pdfHasCompNote && pdfHtml.includes('@page { size: A4 portrait;');
+console.log(`[${g28Ok ? 'PASS' : 'FAIL'}] G28 1-Page Pocket Dashboard PDF Export: rows=${pdfSegCount}, twoCols=${pdfHasTwoCols}, compNote=${pdfHasCompNote}`);
+
+// G29: Kinematic Acceleration Realism Guard (No short segment <=250m can demand an unrealistic jump like 48->90 km/h)
+stages[activeStageIdx].compromiseCps = [];
+runUniversalOptimization();
+const g29Segs = stages[activeStageIdx].optSegments;
+let kinViolations = [];
+for (let i = 0; i < g29Segs.length; i++) {
+  const d1 = i > 0 ? g29Segs[i - 1].d : 0;
+  const d2 = g29Segs[i].d;
+  const dist = d2 - d1;
+  const vPrev = i > 0 ? g29Segs[i - 1].v1 : getTheoreticalSpeed(0, userOfficialSegments);
+  const vNext = i < g29Segs.length - 1 ? g29Segs[i + 1].v1 : getTheoreticalSpeed(d2, userOfficialSegments);
+  const kinCap = getSegmentKinematicMaxSpeed(d1, d2, vPrev, vNext, 90, stages[activeStageIdx].dynamics, userTelemetry, userOfficialSegments);
+  if (g29Segs[i].v1 > kinCap + 1.5 || (dist <= 200 && g29Segs[i].v1 - vPrev > 20.0)) {
+    kinViolations.push({ seg: i + 1, d1, d2, dist, vPrev, v1: g29Segs[i].v1, kinCap });
+  }
+}
+const g29Ok = kinViolations.length === 0;
+console.log(`[${g29Ok ? 'PASS' : 'FAIL'}] G29 Kinematic Acceleration Realism Guard: viol=${kinViolations.length}`);
+
+// G30: Punto 3 — Desacoplo Automático de Saltos G; de Recalibración GPS / Sonda en el Log Crisartech
+const gEventsList = Array.isArray(userTelemetry.gEvents) ? userTelemetry.gEvents : [];
+let chronoMonotonic = true;
+let kinMonotonic = true;
+let distMonotonic = true;
+for (let i = 1; i < userTelemetry.length; i++) {
+  if (userTelemetry[i].tReal !== null && userTelemetry[i - 1].tReal !== null && userTelemetry[i].tReal < userTelemetry[i - 1].tReal) chronoMonotonic = false;
+  if (userTelemetry[i].kinDist < userTelemetry[i - 1].kinDist - 1e-6) kinMonotonic = false;
+  if (userTelemetry[i].dist < userTelemetry[i - 1].dist - 1e-6) distMonotonic = false;
+}
+// Verificar que el salto G;85;-11 en PK ~7159 y G;87;16 en PK ~7317 están descontados en getCleanPhysicalDelayDelta
+const rawDel7150_7170 = getInterpolatedDelay(7170, userTelemetry) - getInterpolatedDelay(7150, userTelemetry);
+const cleanDel7150_7170 = getCleanPhysicalDelayDelta(7150, 7170, userTelemetry, userOfficialSegments);
+const g30Ok = gEventsList.length >= 10 && chronoMonotonic && kinMonotonic && distMonotonic && Math.abs(rawDel7150_7170 - cleanDel7150_7170) > 0.30;
+console.log(`[${g30Ok ? 'PASS' : 'FAIL'}] G30 G; Odometer Jump Despike: gEvents=${gEventsList.length}, chrono=${chronoMonotonic}, kinMono=${kinMonotonic}, rawVsClean(7150..7170)=${rawDel7150_7170.toFixed(2)}s->${cleanDel7150_7170.toFixed(2)}s`);
+
+// G31: Punto 1 — Detección de Régimen Regulado (Desahogado a 0,00 s / Kamm < 0.55) vs Régimen Saturado (A Fondo / Kamm / Colapso)
+const dynG31 = stages[activeStageIdx].dynamics;
+const regEasyStraight = analyzeSegmentPhysicalRegime(1836, 2943, dynG31, userTelemetry, userOfficialSegments);
+const regSaturatedZone = analyzeSegmentPhysicalRegime(6302, 6909, dynG31, userTelemetry, userOfficialSegments);
+const g31Ok = !regEasyStraight.isSaturated && regEasyStraight.isRegulatedEasy && regEasyStraight.uKammAvg < 0.55 &&
+              regSaturatedZone.isSaturated && regSaturatedZone.cleanDelayDelta > 0.50;
+console.log(`[${g31Ok ? 'PASS' : 'FAIL'}] G31 Kamm Regulated vs Saturated Regime: Easy[1836..2943]=${regEasyStraight.regime}(Kamm=${regEasyStraight.uKammAvg}), Sat[6302..6909]=${regSaturatedZone.regime}(dDel=${regSaturatedZone.cleanDelayDelta}s)`);
+
+// G32: Punto 2 — Separación Saturación por Chasis/Curva (SATURADO_CHASIS) vs Saturación por Motor/Pendiente (SATURADO_MOTOR) y Factor Mojado
+const allRegimes = stages[activeStageIdx].optSegments.map((s, idx) => {
+  const d1 = idx > 0 ? stages[activeStageIdx].optSegments[idx - 1].d : 0;
+  return analyzeSegmentPhysicalRegime(d1, s.d, dynG31, userTelemetry, userOfficialSegments);
+});
+const hasChassisSat = allRegimes.some(r => r.isChassisSat && Math.abs(r.wetChassisFactor - 0.89) < 0.01);
+const hasRegulated = allRegimes.some(r => r.regime === 'DESAHOGADO_REGULANDO' && Math.abs(r.wetChassisFactor - 1.0) < 0.01);
+// Prueba sintética de segmento con pérdida longitudinal pero baja demanda lateral (R > 200m) -> debe clasificar SATURADO_MOTOR
+const synthStraightTelem = userTelemetry.map(p => ({ ...p, lat: 43.3000 + (p.kinDist || p.dist) * 0.000009, lon: -3.5000 }));
+const regMotorTest = analyzeSegmentPhysicalRegime(6302, 6909, dynG31, synthStraightTelem, userOfficialSegments);
+const g32Ok = hasChassisSat && hasRegulated && regMotorTest.regime === 'SATURADO_MOTOR' && regMotorTest.isEngineSat && Math.abs(regMotorTest.wetChassisFactor - 1.0) < 0.01;
+console.log(`[${g32Ok ? 'PASS' : 'FAIL'}] G32 Chassis vs Engine Saturation & Wet Grip Factor: hasChassis=${hasChassisSat}, hasRegulated=${hasRegulated}, motorSynth=${regMotorTest.regime}`);
+
+// G33: Idempotencia P2 (+3 km/h repetido y transición +3 -> +5 vs 0 -> +5) sin contaminación acumulativa de p.delay
+applyP2DeltaV(3);
+const p2Run1Segs = JSON.stringify(stages[activeStageIdx].optSegments);
+const p2Run1SimEnd = stages[activeStageIdx].p2State.envelope.p2SimDelay[stages[activeStageIdx].p2State.envelope.p2SimDelay.length - 1];
+runUniversalOptimization();
+const p2Run2Segs = JSON.stringify(stages[activeStageIdx].optSegments);
+const p2Run2SimEnd = stages[activeStageIdx].p2State.envelope.p2SimDelay[stages[activeStageIdx].p2State.envelope.p2SimDelay.length - 1];
+applyP2DeltaV(5);
+const p2From3To5Segs = JSON.stringify(stages[activeStageIdx].optSegments);
+applyP2DeltaV(0);
+applyP2DeltaV(5);
+const p2From0To5Segs = JSON.stringify(stages[activeStageIdx].optSegments);
+applyP2DeltaV(0);
+const g33Ok = (p2Run1Segs === p2Run2Segs) && Math.abs(p2Run1SimEnd - p2Run2SimEnd) < 1e-6 && (p2From3To5Segs === p2From0To5Segs);
+console.log(`[${g33Ok ? 'PASS' : 'FAIL'}] G33 P2 Re-Run Idempotency & Zero Cumulative Contamination: repeatMatch=${p2Run1Segs === p2Run2Segs}, transitionMatch=${p2From3To5Segs === p2From0To5Segs}`);
+
+// G34: Fusión estricta de cambios consecutivos con medias idénticas (Seco y Agua) + invarianza temporal
+const rawSample = [
+  { d: 185, v1: 45, v2: 40 },
+  { d: 1148, v1: 55, v2: 50 },
+  { d: 1451, v1: 55, v2: 50 },
+  { d: 1836, v1: 71, v2: 66 },
+  { d: 2162, v1: 71, v2: 65.98 }
+];
+const preTimes = [185, 1148, 1451, 1836, 2162].map(d => [getTheoreticalTime(d, rawSample, false), getTheoreticalTime(d, rawSample, true)]);
+const mergedArr = rawSample.map(s => ({ ...s }));
+const didMerge = mergeConsecutiveOptSegments(mergedArr);
+const postTimes = [185, 1148, 1451, 1836, 2162].map(d => [getTheoreticalTime(d, mergedArr, false), getTheoreticalTime(d, mergedArr, true)]);
+const timeInvariant = preTimes.every((pt, i) => Math.abs(pt[0] - postTimes[i][0]) < 1e-9 && Math.abs(pt[1] - postTimes[i][1]) < 1e-9);
+const mergeShapeOk = didMerge && mergedArr.length === 4 && mergedArr[1].d === 1451 && mergedArr[2].d === 1836 && mergedArr[3].d === 2162;
+userTelemetry = parseTelemetryCSV(logText);
+userOfficialSegments = [...DEMO_OFFICIAL];
+userCheckpoints = [...DEMO_CHECKPOINTS];
+runUniversalOptimization();
+const noDupConsec = stages[activeStageIdx].optSegments.every((s, i, arr) => i === 0 || Math.round(s.v1 * 100) !== Math.round(arr[i - 1].v1 * 100) || Math.round(s.v2 * 100) !== Math.round(arr[i - 1].v2 * 100));
+const g34Ok = mergeShapeOk && timeInvariant && noDupConsec;
+console.log(`[${g34Ok ? 'PASS' : 'FAIL'}] G34 Merge Consecutive Equal Averages: shape=${mergeShapeOk}, timeInv=${timeInvariant}, noDup=${noDupConsec}`);
+
+const p2AllPass = p2_1_ok && p2_2_ok && p2_4_ok && p2_5_ok && p2_6_ok && g13Ok && g14Ok && g15Ok && p2_7_ok && g18SpeedCheck && g19GpsMapOk && g20Ok && restoredOk && g22Ok && g23Ok && g24Ok && g25Ok && g26Ok && g27Ok && g28Ok && g29Ok && g30Ok && g31Ok && g32Ok && g33Ok && g34Ok;
 console.log('GAUNTLET_RESULT:', (allPass && demoOk && secOk && p2AllPass) ? 'ALL_PASS' : 'FAILED');
 process.exit((allPass && demoOk && secOk && p2AllPass) ? 0 : 1);
